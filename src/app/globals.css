@@ -1,26 +1,71 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+:root,
+[data-theme="obsidian"] {
+  color-scheme: dark;
+  --bg-canvas: #0b0c0e;
+  --bg-surface: #121418;
+  --bg-surface-elevated: #181b21;
+  --border-hairline: #22252e;
+  --border-strong: #313643;
+  --text-primary: #f4f4f5;
+  --text-muted: #8e929f;
+  --accent-primary: #eab308;
+  --accent-secondary: #d97706;
+  --accent-foreground: #0b0c0e;
+  --accent-soft: rgba(234, 179, 8, 0.12);
+  --status-mastered: #10b981;
+  --status-suspected: #f59e0b;
+  --status-gap: #ef4444;
+  --status-unknown: #64748b;
+}
+
+[data-theme="archival"] {
+  color-scheme: light;
+  --bg-canvas: #faf8f5;
+  --bg-surface: #ffffff;
+  --bg-surface-elevated: #f3f0ea;
+  --border-hairline: #e5e2dc;
+  --border-strong: #d1ccc2;
+  --text-primary: #18181b;
+  --text-muted: #6e6d68;
+  --accent-primary: #c2410c;
+  --accent-secondary: #9a3412;
+  --accent-foreground: #ffffff;
+  --accent-soft: rgba(194, 65, 12, 0.1);
+  --status-mastered: #10b981;
+  --status-suspected: #f59e0b;
+  --status-gap: #ef4444;
+  --status-unknown: #64748b;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-canvas: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-elevated: var(--bg-surface-elevated);
+  --color-hairline: var(--border-hairline);
+  --color-strong: var(--border-strong);
+  --color-ink: var(--text-primary);
+  --color-muted: var(--text-muted);
+  --color-accent: var(--accent-primary);
+  --color-accent-hover: var(--accent-secondary);
+  --color-accent-ink: var(--accent-foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html,
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.bg-instrument-grid {
+  background-image: radial-gradient(
+    var(--border-hairline) 1px,
+    transparent 1px
+  );
+  background-size: 24px 24px;
 }
