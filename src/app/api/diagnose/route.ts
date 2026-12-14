@@ -17,16 +17,6 @@ export async function POST(request: Request) {
       );
     }
 
-    if (!process.env.ANTHROPIC_API_KEY) {
-      return NextResponse.json(
-        {
-          error:
-            "Server is missing ANTHROPIC_API_KEY. Configure it in .env.local to run live step analysis.",
-        },
-        { status: 503 }
-      );
-    }
-
     const result = await analyzeStudentSteps({
       problem: parsed.data.problem,
       steps: parsed.data.steps,
