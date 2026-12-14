@@ -1,18 +1,53 @@
 {
-  "version": "0.1.0-scaffold",
+  "version": "1.0.0",
   "presets": [
     {
       "id": "case-a-sign-error",
       "label": "Case A: Sign Error Root",
-      "subtitle": "2x^2 - 5x - 3 = 0 -> (-3)^2 = -9",
+      "subtitle": "2x^2 - 5x - 3 = 0 -> (-5)^2 = -25",
       "problem": "Solve for x: 2x^2 - 5x - 3 = 0",
       "steps": [
         "a = 2, b = -5, c = -3",
-        "x = (5 ± sqrt((-5)^2 - 4(2)(-3))) / 4",
-        "x = (5 ± sqrt(-25 + 24)) / 4"
+        "D = (-5)^2 - 4(2)(-3)",
+        "D = -25 + 24 = -1",
+        "No real solutions"
       ],
-      "expectedRootNodeId": "signed_number_arithmetic",
-      "description": "Student substitutes into the quadratic formula but evaluates (-5)^2 as -25."
+      "expectedRootNodeId": "exponent_rules_basic",
+      "expectedSymptomNodeId": "discriminant_roots",
+      "misconceptionId": "squaring_negative_without_parens",
+      "description": "Student A sets up the discriminant accurately but evaluates (-5)^2 as -25 instead of 25, tracing down to squaring negative bases."
+    },
+    {
+      "id": "case-b-fraction-root",
+      "label": "Case B: Fraction Root",
+      "subtitle": "2x^2 - 5x - 3 = 0 -> fraction addition error",
+      "problem": "Solve for x: 2x^2 - 5x - 3 = 0, then compute x1 + 1/2",
+      "steps": [
+        "a = 2, b = -5, c = -3",
+        "D = (-5)^2 - 4(2)(-3) = 25 + 24 = 49",
+        "x1 = (5 + 7) / 4 = 12 / 4 = 3/1",
+        "x1 + 1/2 = 3/1 + 1/2 = 4/3"
+      ],
+      "expectedRootNodeId": "fraction_addition_unlike",
+      "expectedSymptomNodeId": "quadratic_formula",
+      "misconceptionId": "fraction_add_numerators_denominators",
+      "description": "Student B computes the discriminant and quadratic formula root correctly, then adds numerators and denominators directly (3/1 + 1/2 = 4/3)."
+    },
+    {
+      "id": "case-c-binomial-expansion",
+      "label": "Case C: Binomial Expansion",
+      "subtitle": "(x + 3)^2 = 16 -> x^2 + 9 = 16",
+      "problem": "Solve for x: (x + 3)^2 = 16",
+      "steps": [
+        "Expand the left side: (x + 3)^2 = x^2 + 9",
+        "x^2 + 9 = 16",
+        "x^2 = 7",
+        "x = sqrt(7)"
+      ],
+      "expectedRootNodeId": "square_of_binomial",
+      "expectedSymptomNodeId": "completing_the_square",
+      "misconceptionId": "binomial_freshman_dream",
+      "description": "Student C applies Freshman's Dream ((x + 3)^2 = x^2 + 9), dropping the 6x middle term."
     }
   ]
 }

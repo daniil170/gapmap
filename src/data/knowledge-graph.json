@@ -1,34 +1,3071 @@
 {
-  "version": "0.1.0-scaffold",
+  "version": "1.0.0",
   "domain": "Grade 6-9 Algebra (Quadratic Equations Entry Point)",
   "nodes": [
     {
-      "id": "signed_number_arithmetic",
-      "title": "Signed Number Operations",
-      "layer": "foundational_prerequisites",
-      "gradeLevel": "Grade 6-7",
-      "description": "Adding, subtracting, multiplying, and squaring negative numbers accurately.",
+      "id": "number_line_negatives",
+      "title": "Number Line & Absolute Value",
+      "layer": 1,
+      "gradeLevel": "Grade 6",
+      "description": "Ordering negative integers, opposites (-(-a) = a), and absolute value |x|.",
       "prerequisites": [],
       "probes": [
         {
-          "id": "probe_signed_1",
-          "prompt": "Evaluate: (-3)^2",
-          "expectedAnswer": "9",
-          "acceptableAnswers": ["9", "+9"]
+          "id": "probe_nl_1",
+          "question": "What is the value of -(-7)?",
+          "options": [
+            "-7",
+            "7",
+            "0",
+            "1/7"
+          ],
+          "correctAnswer": "7",
+          "explanation": "The opposite of -7 is +7."
+        },
+        {
+          "id": "probe_nl_2",
+          "question": "Evaluate |-12| - 4.",
+          "options": [
+            "-16",
+            "8",
+            "-8",
+            "16"
+          ],
+          "correctAnswer": "8",
+          "explanation": "Absolute value |-12| = 12, and 12 - 4 = 8."
         }
       ],
-      "misconceptions": ["negative_square_sign_error"],
+      "misconceptions": [],
       "remediation": {
-        "summary": "Squaring a negative number multiplies two negatives, which yields a positive result.",
-        "keyRule": "(-a)^2 = (-a) * (-a) = a^2, whereas -a^2 = -(a * a).",
-        "workedExample": "(-3)^2 = (-3) * (-3) = 9",
+        "conceptSummary": "A negative sign in front of a number means 'the opposite of'. Absolute value |a| measures distance from 0, so it is never negative.",
+        "workedExample": "-(-5) = 5, and |-5| = 5.",
         "practiceItems": [
           {
-            "id": "rem_signed_1",
-            "prompt": "Evaluate: (-5)^2",
-            "expectedAnswer": "25",
-            "acceptableAnswers": ["25", "+25"],
-            "explanation": "(-5) * (-5) = 25."
+            "id": "rem_nl_1",
+            "question": "Evaluate -(-9).",
+            "options": [
+              "-9",
+              "9",
+              "0",
+              "-1"
+            ],
+            "correctAnswer": "9",
+            "hint": "The opposite of -9 is positive 9."
+          },
+          {
+            "id": "rem_nl_2",
+            "question": "Evaluate |-8|.",
+            "options": [
+              "-8",
+              "8",
+              "0",
+              "64"
+            ],
+            "correctAnswer": "8",
+            "hint": "Distance from 0 is always non-negative."
+          },
+          {
+            "id": "rem_nl_3",
+            "question": "Which number is smaller: -11 or -4?",
+            "options": [
+              "-4",
+              "-11",
+              "They are equal",
+              "0"
+            ],
+            "correctAnswer": "-11",
+            "hint": "-11 lies further to the left on the number line."
+          }
+        ]
+      }
+    },
+    {
+      "id": "prime_factorization",
+      "title": "Prime Factorization & Divisibility",
+      "layer": 1,
+      "gradeLevel": "Grade 6",
+      "description": "Decomposing composite integers into prime factors and finding factor pairs.",
+      "prerequisites": [],
+      "probes": [
+        {
+          "id": "probe_pf_1",
+          "question": "What is the prime factorization of 36?",
+          "options": [
+            "2^2 * 3^2",
+            "4 * 9",
+            "2 * 3^3",
+            "6^2"
+          ],
+          "correctAnswer": "2^2 * 3^2",
+          "explanation": "36 = 4 * 9 = 2^2 * 3^2."
+        },
+        {
+          "id": "probe_pf_2",
+          "question": "What is the greatest common divisor (GCD) of 24 and 36?",
+          "options": [
+            "6",
+            "12",
+            "4",
+            "72"
+          ],
+          "correctAnswer": "12",
+          "explanation": "Both 24 and 36 are divisible by 12."
+        }
+      ],
+      "misconceptions": [],
+      "remediation": {
+        "conceptSummary": "Every integer greater than 1 can be written uniquely as a product of prime numbers.",
+        "workedExample": "48 = 2 * 24 = 2 * 2 * 12 = 2^4 * 3.",
+        "practiceItems": [
+          {
+            "id": "rem_pf_1",
+            "question": "What is the prime factorization of 18?",
+            "options": [
+              "2 * 3^2",
+              "2^2 * 3",
+              "3 * 6",
+              "2 * 9"
+            ],
+            "correctAnswer": "2 * 3^2",
+            "hint": "18 = 2 * 9 = 2 * 3 * 3."
+          },
+          {
+            "id": "rem_pf_2",
+            "question": "What is the GCD of 18 and 30?",
+            "options": [
+              "3",
+              "6",
+              "9",
+              "15"
+            ],
+            "correctAnswer": "6",
+            "hint": "6 is the largest integer dividing both 18 and 30."
+          },
+          {
+            "id": "rem_pf_3",
+            "question": "Which of these is a prime number?",
+            "options": [
+              "21",
+              "27",
+              "29",
+              "33"
+            ],
+            "correctAnswer": "29",
+            "hint": "29 has only two positive divisors: 1 and 29."
+          }
+        ]
+      }
+    },
+    {
+      "id": "signed_number_addition",
+      "title": "Adding & Subtracting Signed Integers",
+      "layer": 1,
+      "gradeLevel": "Grade 6",
+      "description": "Combining positive and negative integers and rewriting subtraction as adding the opposite.",
+      "prerequisites": [
+        "number_line_negatives"
+      ],
+      "probes": [
+        {
+          "id": "probe_sna_1",
+          "question": "Evaluate: -7 + 12",
+          "options": [
+            "-19",
+            "-5",
+            "5",
+            "19"
+          ],
+          "correctAnswer": "5",
+          "explanation": "12 - 7 = 5, taking the sign of the larger magnitude."
+        },
+        {
+          "id": "probe_sna_2",
+          "question": "Evaluate: -4 - (-9)",
+          "options": [
+            "-13",
+            "-5",
+            "5",
+            "13"
+          ],
+          "correctAnswer": "5",
+          "explanation": "Subtracting -9 is the same as adding +9: -4 + 9 = 5."
+        }
+      ],
+      "misconceptions": [],
+      "remediation": {
+        "conceptSummary": "Subtracting a negative is identical to adding a positive: a - (-b) = a + b. When adding opposite signs, subtract magnitudes and keep the sign of the larger magnitude.",
+        "workedExample": "-6 - (-10) = -6 + 10 = 4.",
+        "practiceItems": [
+          {
+            "id": "rem_sna_1",
+            "question": "Evaluate: -9 + 4",
+            "options": [
+              "-5",
+              "5",
+              "-13",
+              "13"
+            ],
+            "correctAnswer": "-5",
+            "hint": "9 - 4 = 5, and 9 is negative so the result is -5."
+          },
+          {
+            "id": "rem_sna_2",
+            "question": "Evaluate: 3 - (-8)",
+            "options": [
+              "-5",
+              "5",
+              "-11",
+              "11"
+            ],
+            "correctAnswer": "11",
+            "hint": "3 - (-8) = 3 + 8 = 11."
+          },
+          {
+            "id": "rem_sna_3",
+            "question": "Evaluate: -6 + (-7)",
+            "options": [
+              "-1",
+              "1",
+              "-13",
+              "42"
+            ],
+            "correctAnswer": "-13",
+            "hint": "Two negatives add to a more negative value."
+          }
+        ]
+      }
+    },
+    {
+      "id": "signed_number_multiplication",
+      "title": "Multiplying & Dividing Signed Integers",
+      "layer": 1,
+      "gradeLevel": "Grade 6",
+      "description": "Sign rules for products and quotients of positive and negative integers.",
+      "prerequisites": [
+        "number_line_negatives"
+      ],
+      "probes": [
+        {
+          "id": "probe_snm_1",
+          "question": "Evaluate: (-4) * (-6)",
+          "options": [
+            "-24",
+            "24",
+            "-10",
+            "10"
+          ],
+          "correctAnswer": "24",
+          "explanation": "Negative times negative equals positive."
+        },
+        {
+          "id": "probe_snm_2",
+          "question": "Evaluate: -4 * 2 * (-3)",
+          "options": [
+            "-24",
+            "24",
+            "-14",
+            "14"
+          ],
+          "correctAnswer": "24",
+          "explanation": "(-4 * 2) = -8, and (-8) * (-3) = 24."
+        }
+      ],
+      "misconceptions": [
+        "distributive_sign_error"
+      ],
+      "remediation": {
+        "conceptSummary": "Same signs give a positive product/quotient; opposite signs give a negative product/quotient.",
+        "workedExample": "-4(2)(-3) = (-8)(-3) = +24.",
+        "practiceItems": [
+          {
+            "id": "rem_snm_1",
+            "question": "Evaluate: (-5) * (-3)",
+            "options": [
+              "-15",
+              "15",
+              "-8",
+              "8"
+            ],
+            "correctAnswer": "15",
+            "hint": "Negative times negative is positive."
+          },
+          {
+            "id": "rem_snm_2",
+            "question": "Evaluate: (-24) / 6",
+            "options": [
+              "-4",
+              "4",
+              "-18",
+              "18"
+            ],
+            "correctAnswer": "-4",
+            "hint": "Opposite signs give a negative quotient."
+          },
+          {
+            "id": "rem_snm_3",
+            "question": "Evaluate: -3 * (-2) * (-1)",
+            "options": [
+              "-6",
+              "6",
+              "-5",
+              "5"
+            ],
+            "correctAnswer": "-6",
+            "hint": "Three negative factors yield a negative product."
+          }
+        ]
+      }
+    },
+    {
+      "id": "equivalent_fractions",
+      "title": "Equivalent Fractions & Simplifying",
+      "layer": 1,
+      "gradeLevel": "Grade 6",
+      "description": "Reducing fractions to lowest terms and scaling numerators and denominators equally.",
+      "prerequisites": [
+        "prime_factorization"
+      ],
+      "probes": [
+        {
+          "id": "probe_ef_1",
+          "question": "Simplify 18/24 to lowest terms.",
+          "options": [
+            "2/3",
+            "3/4",
+            "6/8",
+            "9/12"
+          ],
+          "correctAnswer": "3/4",
+          "explanation": "Divide numerator and denominator by GCD = 6."
+        },
+        {
+          "id": "probe_ef_2",
+          "question": "Which fraction is equivalent to 2/5 with denominator 20?",
+          "options": [
+            "4/20",
+            "8/20",
+            "10/20",
+            "12/20"
+          ],
+          "correctAnswer": "8/20",
+          "explanation": "Multiply top and bottom by 4."
+        }
+      ],
+      "misconceptions": [],
+      "remediation": {
+        "conceptSummary": "Multiplying or dividing both numerator and denominator by the same non-zero integer preserves the fraction's value.",
+        "workedExample": "12/16 = (12 / 4) / (16 / 4) = 3/4.",
+        "practiceItems": [
+          {
+            "id": "rem_ef_1",
+            "question": "Simplify 15/25.",
+            "options": [
+              "3/5",
+              "5/3",
+              "1/5",
+              "3/10"
+            ],
+            "correctAnswer": "3/5",
+            "hint": "Divide top and bottom by 5."
+          },
+          {
+            "id": "rem_ef_2",
+            "question": "Rewrite 3/4 with denominator 12.",
+            "options": [
+              "6/12",
+              "9/12",
+              "8/12",
+              "11/12"
+            ],
+            "correctAnswer": "9/12",
+            "hint": "Multiply top and bottom by 3."
+          },
+          {
+            "id": "rem_ef_3",
+            "question": "Simplify 12/4.",
+            "options": [
+              "1/3",
+              "3",
+              "4",
+              "8"
+            ],
+            "correctAnswer": "3",
+            "hint": "12 divided by 4 is 3."
+          }
+        ]
+      }
+    },
+    {
+      "id": "lcm_lcd_finding",
+      "title": "Least Common Multiple & LCD",
+      "layer": 1,
+      "gradeLevel": "Grade 6",
+      "description": "Finding the least common denominator (LCD) for two or more fractions.",
+      "prerequisites": [
+        "prime_factorization"
+      ],
+      "probes": [
+        {
+          "id": "probe_lcd_1",
+          "question": "What is the least common denominator (LCD) of 1/4 and 1/6?",
+          "options": [
+            "10",
+            "12",
+            "24",
+            "2"
+          ],
+          "correctAnswer": "12",
+          "explanation": "Multiples of 4: 4, 8, 12; multiples of 6: 6, 12."
+        },
+        {
+          "id": "probe_lcd_2",
+          "question": "What is the LCD of 2/3 and 5/8?",
+          "options": [
+            "11",
+            "16",
+            "24",
+            "48"
+          ],
+          "correctAnswer": "24",
+          "explanation": "3 and 8 share no common factor > 1, so LCD = 3 * 8 = 24."
+        }
+      ],
+      "misconceptions": [],
+      "remediation": {
+        "conceptSummary": "The Least Common Denominator (LCD) is the smallest positive integer divisible by each denominator.",
+        "workedExample": "For 1/6 and 1/9, LCM(6, 9) = 18.",
+        "practiceItems": [
+          {
+            "id": "rem_lcd_1",
+            "question": "Find the LCD of 1/3 and 1/5.",
+            "options": [
+              "8",
+              "15",
+              "30",
+              "2"
+            ],
+            "correctAnswer": "15",
+            "hint": "3 and 5 are prime, so LCM = 15."
+          },
+          {
+            "id": "rem_lcd_2",
+            "question": "Find the LCD of 1/6 and 1/8.",
+            "options": [
+              "14",
+              "24",
+              "48",
+              "12"
+            ],
+            "correctAnswer": "24",
+            "hint": "24 is the smallest multiple of both 6 and 8."
+          },
+          {
+            "id": "rem_lcd_3",
+            "question": "Find the LCD of 1/2 and 3/10.",
+            "options": [
+              "10",
+              "12",
+              "20",
+              "5"
+            ],
+            "correctAnswer": "10",
+            "hint": "10 is already a multiple of 2."
+          }
+        ]
+      }
+    },
+    {
+      "id": "fraction_addition_unlike",
+      "title": "Adding & Subtracting Unlike Fractions",
+      "layer": 1,
+      "gradeLevel": "Grade 6",
+      "description": "Converting fractions to a common denominator before adding or subtracting numerators.",
+      "prerequisites": [
+        "equivalent_fractions",
+        "lcm_lcd_finding"
+      ],
+      "probes": [
+        {
+          "id": "probe_fau_1",
+          "question": "Evaluate: 3/4 + 1/2",
+          "options": [
+            "4/6",
+            "5/4",
+            "4/8",
+            "1/2"
+          ],
+          "correctAnswer": "5/4",
+          "explanation": "1/2 = 2/4, so 3/4 + 2/4 = 5/4."
+        },
+        {
+          "id": "probe_fau_2",
+          "question": "Evaluate: 3 + 1/2",
+          "options": [
+            "4/2",
+            "4/3",
+            "7/2",
+            "5/2"
+          ],
+          "correctAnswer": "7/2",
+          "explanation": "3 = 6/2, so 6/2 + 1/2 = 7/2."
+        }
+      ],
+      "misconceptions": [
+        "fraction_add_numerators_denominators"
+      ],
+      "remediation": {
+        "conceptSummary": "Never add denominators directly. Convert both fractions to the LCD first, then add or subtract only the numerators.",
+        "workedExample": "3/1 + 1/2 = 6/2 + 1/2 = 7/2.",
+        "practiceItems": [
+          {
+            "id": "rem_fau_1",
+            "question": "Evaluate: 1/3 + 1/6",
+            "options": [
+              "2/9",
+              "1/2",
+              "2/6",
+              "1/9"
+            ],
+            "correctAnswer": "1/2",
+            "hint": "1/3 = 2/6, and 2/6 + 1/6 = 3/6 = 1/2."
+          },
+          {
+            "id": "rem_fau_2",
+            "question": "Evaluate: 2/5 + 1/2",
+            "options": [
+              "3/7",
+              "9/10",
+              "3/10",
+              "7/10"
+            ],
+            "correctAnswer": "9/10",
+            "hint": "4/10 + 5/10 = 9/10."
+          },
+          {
+            "id": "rem_fau_3",
+            "question": "Evaluate: 2 - 1/4",
+            "options": [
+              "1/4",
+              "7/4",
+              "3/4",
+              "1"
+            ],
+            "correctAnswer": "7/4",
+            "hint": "8/4 - 1/4 = 7/4."
+          }
+        ]
+      }
+    },
+    {
+      "id": "fraction_multiplication_division",
+      "title": "Multiplying & Dividing Fractions",
+      "layer": 1,
+      "gradeLevel": "Grade 6",
+      "description": "Multiplying across numerators/denominators and dividing by multiplying by the reciprocal.",
+      "prerequisites": [
+        "equivalent_fractions",
+        "signed_number_multiplication"
+      ],
+      "probes": [
+        {
+          "id": "probe_fmd_1",
+          "question": "Evaluate: (2/3) * (9/4)",
+          "options": [
+            "11/7",
+            "3/2",
+            "8/27",
+            "6/7"
+          ],
+          "correctAnswer": "3/2",
+          "explanation": "18/12 simplifies to 3/2."
+        },
+        {
+          "id": "probe_fmd_2",
+          "question": "Evaluate: (3/4) / (1/2)",
+          "options": [
+            "3/8",
+            "3/2",
+            "2/3",
+            "4/6"
+          ],
+          "correctAnswer": "3/2",
+          "explanation": "Multiply by the reciprocal: (3/4) * (2/1) = 6/4 = 3/2."
+        }
+      ],
+      "misconceptions": [],
+      "remediation": {
+        "conceptSummary": "To multiply fractions, multiply numerators together and denominators together. To divide by a fraction, multiply by its reciprocal.",
+        "workedExample": "(3/5) / (6/5) = (3/5) * (5/6) = 15/30 = 1/2.",
+        "practiceItems": [
+          {
+            "id": "rem_fmd_1",
+            "question": "Evaluate: (3/4) * (2/9)",
+            "options": [
+              "1/6",
+              "5/13",
+              "6/13",
+              "27/8"
+            ],
+            "correctAnswer": "1/6",
+            "hint": "6/36 = 1/6."
+          },
+          {
+            "id": "rem_fmd_2",
+            "question": "Evaluate: (5/6) / 5",
+            "options": [
+              "25/6",
+              "1/6",
+              "6",
+              "1/30"
+            ],
+            "correctAnswer": "1/6",
+            "hint": "(5/6) * (1/5) = 1/6."
+          },
+          {
+            "id": "rem_fmd_3",
+            "question": "Evaluate: (-1/2) * (4/5)",
+            "options": [
+              "-2/5",
+              "2/5",
+              "-5/8",
+              "-4/7"
+            ],
+            "correctAnswer": "-2/5",
+            "hint": "-4/10 simplifies to -2/5."
+          }
+        ]
+      }
+    },
+    {
+      "id": "order_of_operations",
+      "title": "Order of Operations (PEMDAS)",
+      "layer": 1,
+      "gradeLevel": "Grade 6",
+      "description": "Evaluating multi-step numerical expressions in the correct order: Parentheses, Exponents, Multiply/Divide, Add/Subtract.",
+      "prerequisites": [
+        "signed_number_addition",
+        "signed_number_multiplication"
+      ],
+      "probes": [
+        {
+          "id": "probe_ooo_1",
+          "question": "Evaluate: 2 + 3 * 4^2",
+          "options": [
+            "80",
+            "50",
+            "146",
+            "38"
+          ],
+          "correctAnswer": "50",
+          "explanation": "4^2 = 16, 3 * 16 = 48, 2 + 48 = 50."
+        },
+        {
+          "id": "probe_ooo_2",
+          "question": "Evaluate: 10 - 2(3 - 5)",
+          "options": [
+            "6",
+            "14",
+            "-16",
+            "16"
+          ],
+          "correctAnswer": "14",
+          "explanation": "3 - 5 = -2; -2 * (-2) = +4; 10 + 4 = 14."
+        }
+      ],
+      "misconceptions": [],
+      "remediation": {
+        "conceptSummary": "Always evaluate inside parentheses first, then exponents, then multiplication/division left-to-right, and finally addition/subtraction left-to-right.",
+        "workedExample": "25 - 4(2)(-3) = 25 - (-24) = 49.",
+        "practiceItems": [
+          {
+            "id": "rem_ooo_1",
+            "question": "Evaluate: 5 + 2 * 6",
+            "options": [
+              "42",
+              "17",
+              "13",
+              "32"
+            ],
+            "correctAnswer": "17",
+            "hint": "Multiply 2 * 6 = 12 before adding 5."
+          },
+          {
+            "id": "rem_ooo_2",
+            "question": "Evaluate: (4 + 2)^2 / 3",
+            "options": [
+              "12",
+              "8",
+              "36",
+              "4"
+            ],
+            "correctAnswer": "12",
+            "hint": "6^2 / 3 = 36 / 3 = 12."
+          },
+          {
+            "id": "rem_ooo_3",
+            "question": "Evaluate: 9 - 3 * (-2)",
+            "options": [
+              "-12",
+              "3",
+              "15",
+              "-3"
+            ],
+            "correctAnswer": "15",
+            "hint": "3 * (-2) = -6, and 9 - (-6) = 15."
+          }
+        ]
+      }
+    },
+    {
+      "id": "perfect_squares_awareness",
+      "title": "Perfect Squares & Square Fluency",
+      "layer": 1,
+      "gradeLevel": "Grade 6",
+      "description": "Recognizing perfect squares from 1^2 to 15^2 and factoring numbers into square factors.",
+      "prerequisites": [
+        "prime_factorization"
+      ],
+      "probes": [
+        {
+          "id": "probe_psa_1",
+          "question": "Which of the following is a perfect square?",
+          "options": [
+            "48",
+            "64",
+            "72",
+            "90"
+          ],
+          "correctAnswer": "64",
+          "explanation": "64 = 8^2."
+        },
+        {
+          "id": "probe_psa_2",
+          "question": "What is sqrt(169)?",
+          "options": [
+            "11",
+            "12",
+            "13",
+            "14"
+          ],
+          "correctAnswer": "13",
+          "explanation": "13 * 13 = 169."
+        }
+      ],
+      "misconceptions": [],
+      "remediation": {
+        "conceptSummary": "Knowing perfect squares (1, 4, 9, 16, 25, 36, 49, 64, 81, 100, 121, 144, 169) speeds up roots and factoring.",
+        "workedExample": "sqrt(49) = 7 because 7^2 = 49.",
+        "practiceItems": [
+          {
+            "id": "rem_psa_1",
+            "question": "What is 12^2?",
+            "options": [
+              "124",
+              "144",
+              "132",
+              "24"
+            ],
+            "correctAnswer": "144",
+            "hint": "12 * 12 = 144."
+          },
+          {
+            "id": "rem_psa_2",
+            "question": "What is sqrt(81)?",
+            "options": [
+              "8",
+              "9",
+              "18",
+              "27"
+            ],
+            "correctAnswer": "9",
+            "hint": "9 * 9 = 81."
+          },
+          {
+            "id": "rem_psa_3",
+            "question": "Which number is NOT a perfect square?",
+            "options": [
+              "25",
+              "36",
+              "50",
+              "100"
+            ],
+            "correctAnswer": "50",
+            "hint": "50 is between 7^2 = 49 and 8^2 = 64."
+          }
+        ]
+      }
+    },
+    {
+      "id": "integer_factor_pairs",
+      "title": "Signed Factor Pairs for Sum & Product",
+      "layer": 1,
+      "gradeLevel": "Grade 7",
+      "description": "Finding two integers p and q such that p * q = c and p + q = b.",
+      "prerequisites": [
+        "signed_number_addition",
+        "signed_number_multiplication",
+        "perfect_squares_awareness"
+      ],
+      "probes": [
+        {
+          "id": "probe_ifp_1",
+          "question": "Find two integers whose product is -12 and sum is 1.",
+          "options": [
+            "-3 and 4",
+            "3 and -4",
+            "-2 and 6",
+            "-1 and 12"
+          ],
+          "correctAnswer": "-3 and 4",
+          "explanation": "(-3)(4) = -12 and -3 + 4 = 1."
+        },
+        {
+          "id": "probe_ifp_2",
+          "question": "Find two integers whose product is 18 and sum is -9.",
+          "options": [
+            "-3 and -6",
+            "3 and 6",
+            "-2 and -9",
+            "2 and -9"
+          ],
+          "correctAnswer": "-3 and -6",
+          "explanation": "(-3)(-6) = 18 and -3 + (-6) = -9."
+        }
+      ],
+      "misconceptions": [],
+      "remediation": {
+        "conceptSummary": "If product p*q > 0, both numbers share the sign of the sum. If p*q < 0, the numbers have opposite signs and the larger magnitude matches the sum's sign.",
+        "workedExample": "Product = -15, Sum = -2 -> -5 and +3.",
+        "practiceItems": [
+          {
+            "id": "rem_ifp_1",
+            "question": "Product = 10, Sum = -7. Find the pair.",
+            "options": [
+              "-2 and -5",
+              "2 and 5",
+              "-1 and -10",
+              "2 and -5"
+            ],
+            "correctAnswer": "-2 and -5",
+            "hint": "(-2)(-5) = 10 and -2 + (-5) = -7."
+          },
+          {
+            "id": "rem_ifp_2",
+            "question": "Product = -14, Sum = 5. Find the pair.",
+            "options": [
+              "-2 and 7",
+              "2 and -7",
+              "-1 and 14",
+              "-14 and 1"
+            ],
+            "correctAnswer": "-2 and 7",
+            "hint": "(-2)(7) = -14 and -2 + 7 = 5."
+          },
+          {
+            "id": "rem_ifp_3",
+            "question": "Product = -20, Sum = -1. Find the pair.",
+            "options": [
+              "4 and -5",
+              "-4 and 5",
+              "2 and -10",
+              "-2 and 10"
+            ],
+            "correctAnswer": "4 and -5",
+            "hint": "(4)(-5) = -20 and 4 + (-5) = -1."
+          }
+        ]
+      }
+    },
+    {
+      "id": "variables_and_coefficients",
+      "title": "Variables, Terms & Coefficients",
+      "layer": 2,
+      "gradeLevel": "Grade 6",
+      "description": "Identifying coefficients, constants, and variable powers in algebraic expressions.",
+      "prerequisites": [
+        "order_of_operations"
+      ],
+      "probes": [
+        {
+          "id": "probe_vc_1",
+          "question": "In 2x^2 - 5x - 3, what is the coefficient b of x?",
+          "options": [
+            "5",
+            "-5",
+            "2",
+            "-3"
+          ],
+          "correctAnswer": "-5",
+          "explanation": "The sign belongs to the coefficient: b = -5."
+        },
+        {
+          "id": "probe_vc_2",
+          "question": "What is the coefficient of x in x^2 - x + 4?",
+          "options": [
+            "0",
+            "1",
+            "-1",
+            "4"
+          ],
+          "correctAnswer": "-1",
+          "explanation": "-x means -1 * x."
+        }
+      ],
+      "misconceptions": [],
+      "remediation": {
+        "conceptSummary": "In ax^2 + bx + c, each coefficient includes the sign directly in front of its term.",
+        "workedExample": "In 3x^2 - x + 7: a = 3, b = -1, c = 7.",
+        "practiceItems": [
+          {
+            "id": "rem_vc_1",
+            "question": "In x^2 - 7x + 2, what is b?",
+            "options": [
+              "7",
+              "-7",
+              "1",
+              "2"
+            ],
+            "correctAnswer": "-7",
+            "hint": "Include the minus sign in front of 7x."
+          },
+          {
+            "id": "rem_vc_2",
+            "question": "In -x^2 + 4, what is a?",
+            "options": [
+              "1",
+              "-1",
+              "4",
+              "0"
+            ],
+            "correctAnswer": "-1",
+            "hint": "-x^2 has coefficient -1."
+          },
+          {
+            "id": "rem_vc_3",
+            "question": "In 5x^2 + 3x, what is the constant term c?",
+            "options": [
+              "5",
+              "3",
+              "0",
+              "1"
+            ],
+            "correctAnswer": "0",
+            "hint": "There is no constant term, so c = 0."
+          }
+        ]
+      }
+    },
+    {
+      "id": "exponent_rules_basic",
+      "title": "Integer Exponents & Squaring Negative Bases",
+      "layer": 2,
+      "gradeLevel": "Grade 7",
+      "description": "Distinguishing (-a)^2 from -a^2 and evaluating small integer powers.",
+      "prerequisites": [
+        "signed_number_multiplication",
+        "order_of_operations"
+      ],
+      "probes": [
+        {
+          "id": "probe_erb_1",
+          "question": "Evaluate: (-3)^2",
+          "options": [
+            "-9",
+            "9",
+            "-6",
+            "6"
+          ],
+          "correctAnswer": "9",
+          "explanation": "(-3) * (-3) = 9."
+        },
+        {
+          "id": "probe_erb_2",
+          "question": "Evaluate: -5^2 vs (-5)^2",
+          "options": [
+            "Both are -25",
+            "Both are 25",
+            "-25 and 25",
+            "25 and -25"
+          ],
+          "correctAnswer": "-25 and 25",
+          "explanation": "-5^2 = -(5*5) = -25, while (-5)^2 = (-5)(-5) = 25."
+        }
+      ],
+      "misconceptions": [
+        "squaring_negative_without_parens"
+      ],
+      "remediation": {
+        "conceptSummary": "Parentheses determine whether the negative sign is part of the base. (-a)^2 = (-a)(-a) = +a^2, whereas -a^2 = -(a^2).",
+        "workedExample": "(-5)^2 = (-5)(-5) = 25.",
+        "practiceItems": [
+          {
+            "id": "rem_erb_1",
+            "question": "Evaluate: (-6)^2",
+            "options": [
+              "-36",
+              "36",
+              "-12",
+              "12"
+            ],
+            "correctAnswer": "36",
+            "hint": "(-6)(-6) = 36."
+          },
+          {
+            "id": "rem_erb_2",
+            "question": "Evaluate: -4^2",
+            "options": [
+              "-16",
+              "16",
+              "-8",
+              "8"
+            ],
+            "correctAnswer": "-16",
+            "hint": "Without parentheses, the exponent applies only to 4: -(16)."
+          },
+          {
+            "id": "rem_erb_3",
+            "question": "Evaluate: (-2)^3",
+            "options": [
+              "-8",
+              "8",
+              "-6",
+              "6"
+            ],
+            "correctAnswer": "-8",
+            "hint": "(-2)(-2)(-2) = -8."
+          }
+        ]
+      }
+    },
+    {
+      "id": "exponent_laws_product_power",
+      "title": "Product & Power Rules for Exponents",
+      "layer": 2,
+      "gradeLevel": "Grade 8",
+      "description": "Applying x^m * x^n = x^(m+n) and (x^m)^n = x^(mn) to monomials.",
+      "prerequisites": [
+        "exponent_rules_basic",
+        "variables_and_coefficients"
+      ],
+      "probes": [
+        {
+          "id": "probe_elpp_1",
+          "question": "Simplify: x^3 * x^2",
+          "options": [
+            "x^6",
+            "x^5",
+            "2x^5",
+            "x^9"
+          ],
+          "correctAnswer": "x^5",
+          "explanation": "Add exponents when multiplying like bases: 3 + 2 = 5."
+        },
+        {
+          "id": "probe_elpp_2",
+          "question": "Simplify: (3x)^2",
+          "options": [
+            "3x^2",
+            "6x^2",
+            "9x^2",
+            "9x"
+          ],
+          "correctAnswer": "9x^2",
+          "explanation": "Square both the coefficient and the variable: 3^2 * x^2 = 9x^2."
+        }
+      ],
+      "misconceptions": [],
+      "remediation": {
+        "conceptSummary": "When multiplying powers with the same base, add exponents. When raising a product to a power, apply the exponent to every factor.",
+        "workedExample": "(2x)^2 = 2^2 * x^2 = 4x^2.",
+        "practiceItems": [
+          {
+            "id": "rem_elpp_1",
+            "question": "Simplify: x * x^4",
+            "options": [
+              "x^4",
+              "x^5",
+              "2x^4",
+              "4x"
+            ],
+            "correctAnswer": "x^5",
+            "hint": "x^1 * x^4 = x^(1+4) = x^5."
+          },
+          {
+            "id": "rem_elpp_2",
+            "question": "Simplify: (x^2)^3",
+            "options": [
+              "x^5",
+              "x^6",
+              "3x^2",
+              "x^8"
+            ],
+            "correctAnswer": "x^6",
+            "hint": "Multiply exponents: 2 * 3 = 6."
+          },
+          {
+            "id": "rem_elpp_3",
+            "question": "Simplify: (5a)^2",
+            "options": [
+              "5a^2",
+              "10a^2",
+              "25a^2",
+              "25a"
+            ],
+            "correctAnswer": "25a^2",
+            "hint": "5^2 = 25 and a^2 = a^2."
+          }
+        ]
+      }
+    },
+    {
+      "id": "substitution_evaluation",
+      "title": "Substituting Values into Expressions",
+      "layer": 2,
+      "gradeLevel": "Grade 7",
+      "description": "Evaluating algebraic expressions by wrapping substituted negative values in parentheses.",
+      "prerequisites": [
+        "order_of_operations",
+        "signed_number_addition"
+      ],
+      "probes": [
+        {
+          "id": "probe_se_1",
+          "question": "Evaluate b^2 - 4ac when a = 1, b = -3, c = 2.",
+          "options": [
+            "1",
+            "-17",
+            "17",
+            "-1"
+          ],
+          "correctAnswer": "1",
+          "explanation": "(-3)^2 - 4(1)(2) = 9 - 8 = 1."
+        },
+        {
+          "id": "probe_se_2",
+          "question": "Evaluate -b when b = -5.",
+          "options": [
+            "-5",
+            "5",
+            "0",
+            "-1"
+          ],
+          "correctAnswer": "5",
+          "explanation": "-(-5) = 5."
+        }
+      ],
+      "misconceptions": [],
+      "remediation": {
+        "conceptSummary": "Always wrap substituted values—especially negative numbers—in parentheses before applying exponents or multiplication.",
+        "workedExample": "For x^2 - 2x at x = -3: (-3)^2 - 2(-3) = 9 + 6 = 15.",
+        "practiceItems": [
+          {
+            "id": "rem_se_1",
+            "question": "Evaluate x^2 + 1 for x = -4.",
+            "options": [
+              "-15",
+              "17",
+              "9",
+              "-7"
+            ],
+            "correctAnswer": "17",
+            "hint": "(-4)^2 + 1 = 16 + 1 = 17."
+          },
+          {
+            "id": "rem_se_2",
+            "question": "Evaluate 2x - 5 for x = -2.",
+            "options": [
+              "-9",
+              "-1",
+              "1",
+              "9"
+            ],
+            "correctAnswer": "-9",
+            "hint": "2(-2) - 5 = -4 - 5 = -9."
+          },
+          {
+            "id": "rem_se_3",
+            "question": "Evaluate -x^2 for x = 3.",
+            "options": [
+              "9",
+              "-9",
+              "6",
+              "-6"
+            ],
+            "correctAnswer": "-9",
+            "hint": "-(3^2) = -9."
+          }
+        ]
+      }
+    },
+    {
+      "id": "combining_like_terms",
+      "title": "Combining Like Terms",
+      "layer": 2,
+      "gradeLevel": "Grade 7",
+      "description": "Grouping and adding terms with identical variable parts and exponents.",
+      "prerequisites": [
+        "signed_number_addition",
+        "variables_and_coefficients"
+      ],
+      "probes": [
+        {
+          "id": "probe_clt_1",
+          "question": "Simplify: 3x^2 + 5x - x^2 - 2x",
+          "options": [
+            "2x^2 + 3x",
+            "5x^3",
+            "4x^2 + 7x",
+            "2x^2 - 3x"
+          ],
+          "correctAnswer": "2x^2 + 3x",
+          "explanation": "Combine x^2 terms (3 - 1 = 2) and x terms (5 - 2 = 3)."
+        },
+        {
+          "id": "probe_clt_2",
+          "question": "Can 4x^2 + 3x be simplified to 7x^2?",
+          "options": [
+            "Yes",
+            "No, they are unlike terms",
+            "Only when x > 0",
+            "It equals 7x^3"
+          ],
+          "correctAnswer": "No, they are unlike terms",
+          "explanation": "x^2 and x have different exponents and cannot be combined."
+        }
+      ],
+      "misconceptions": [
+        "unlike_terms_combined"
+      ],
+      "remediation": {
+        "conceptSummary": "Like terms have the exact same variable and exponent. Add or subtract their coefficients while keeping the variable part unchanged.",
+        "workedExample": "6x - 2x + 5 = 4x + 5.",
+        "practiceItems": [
+          {
+            "id": "rem_clt_1",
+            "question": "Simplify: 7x - 3x + 4",
+            "options": [
+              "4x + 4",
+              "8x",
+              "10x + 4",
+              "4x - 4"
+            ],
+            "correctAnswer": "4x + 4",
+            "hint": "7x - 3x = 4x."
+          },
+          {
+            "id": "rem_clt_2",
+            "question": "Simplify: 2x^2 + 3x + x^2",
+            "options": [
+              "3x^2 + 3x",
+              "6x^2",
+              "3x^2 + 3",
+              "6x^3"
+            ],
+            "correctAnswer": "3x^2 + 3x",
+            "hint": "2x^2 + 1x^2 = 3x^2."
+          },
+          {
+            "id": "rem_clt_3",
+            "question": "Simplify: -4y + 9y - 2",
+            "options": [
+              "5y - 2",
+              "-13y - 2",
+              "3y",
+              "5y + 2"
+            ],
+            "correctAnswer": "5y - 2",
+            "hint": "-4 + 9 = 5."
+          }
+        ]
+      }
+    },
+    {
+      "id": "expanding_brackets",
+      "title": "Distributive Property & Expanding Brackets",
+      "layer": 2,
+      "gradeLevel": "Grade 7",
+      "description": "Distributing positive and negative multipliers across every term in parentheses.",
+      "prerequisites": [
+        "signed_number_multiplication",
+        "combining_like_terms"
+      ],
+      "probes": [
+        {
+          "id": "probe_eb_1",
+          "question": "Expand and simplify: -3(2x - 5)",
+          "options": [
+            "-6x - 15",
+            "-6x + 15",
+            "-6x - 5",
+            "6x + 15"
+          ],
+          "correctAnswer": "-6x + 15",
+          "explanation": "(-3)(2x) = -6x and (-3)(-5) = +15."
+        },
+        {
+          "id": "probe_eb_2",
+          "question": "Expand and simplify: 4 - (x - 3)",
+          "options": [
+            "7 - x",
+            "1 - x",
+            "4 - x - 3",
+            "x + 1"
+          ],
+          "correctAnswer": "7 - x",
+          "explanation": "4 - x + 3 = 7 - x."
+        }
+      ],
+      "misconceptions": [
+        "distributive_sign_error",
+        "omitted_second_term_distribution"
+      ],
+      "remediation": {
+        "conceptSummary": "Multiply the outside factor by every term inside the parentheses, paying close attention to negative signs: a(b + c) = ab + ac.",
+        "workedExample": "-2(3x - 4) = (-2)(3x) + (-2)(-4) = -6x + 8.",
+        "practiceItems": [
+          {
+            "id": "rem_eb_1",
+            "question": "Expand: -2(x - 6)",
+            "options": [
+              "-2x - 12",
+              "-2x + 12",
+              "-2x - 6",
+              "2x - 12"
+            ],
+            "correctAnswer": "-2x + 12",
+            "hint": "(-2)(-6) = +12."
+          },
+          {
+            "id": "rem_eb_2",
+            "question": "Expand: 5(2x + 3)",
+            "options": [
+              "10x + 3",
+              "10x + 15",
+              "7x + 8",
+              "10x - 15"
+            ],
+            "correctAnswer": "10x + 15",
+            "hint": "Multiply 5 by both 2x and 3."
+          },
+          {
+            "id": "rem_eb_3",
+            "question": "Simplify: 6 - (2x - 1)",
+            "options": [
+              "5 - 2x",
+              "7 - 2x",
+              "6 - 2x - 1",
+              "2x + 5"
+            ],
+            "correctAnswer": "7 - 2x",
+            "hint": "6 - 2x + 1 = 7 - 2x."
+          }
+        ]
+      }
+    },
+    {
+      "id": "one_step_equations",
+      "title": "One-Step Equations & Inverse Operations",
+      "layer": 2,
+      "gradeLevel": "Grade 6",
+      "description": "Isolating a variable in one step using inverse addition, subtraction, multiplication, or division.",
+      "prerequisites": [
+        "signed_number_addition",
+        "signed_number_multiplication"
+      ],
+      "probes": [
+        {
+          "id": "probe_ose_1",
+          "question": "Solve for x: x - 7 = -3",
+          "options": [
+            "-10",
+            "4",
+            "-4",
+            "10"
+          ],
+          "correctAnswer": "4",
+          "explanation": "Add 7 to both sides: x = -3 + 7 = 4."
+        },
+        {
+          "id": "probe_ose_2",
+          "question": "Solve for x: -4x = 20",
+          "options": [
+            "5",
+            "-5",
+            "16",
+            "-16"
+          ],
+          "correctAnswer": "-5",
+          "explanation": "Divide both sides by -4: x = 20 / (-4) = -5."
+        }
+      ],
+      "misconceptions": [],
+      "remediation": {
+        "conceptSummary": "Undo addition with subtraction (and vice versa), and undo multiplication with division (and vice versa), applying the same operation to both sides.",
+        "workedExample": "x + 9 = 2 -> subtract 9 -> x = -7.",
+        "practiceItems": [
+          {
+            "id": "rem_ose_1",
+            "question": "Solve: x + 8 = 3",
+            "options": [
+              "11",
+              "5",
+              "-5",
+              "-11"
+            ],
+            "correctAnswer": "-5",
+            "hint": "3 - 8 = -5."
+          },
+          {
+            "id": "rem_ose_2",
+            "question": "Solve: 5x = -35",
+            "options": [
+              "7",
+              "-7",
+              "-30",
+              "30"
+            ],
+            "correctAnswer": "-7",
+            "hint": "-35 / 5 = -7."
+          },
+          {
+            "id": "rem_ose_3",
+            "question": "Solve: x / 3 = -4",
+            "options": [
+              "-12",
+              "12",
+              "-4/3",
+              "-1"
+            ],
+            "correctAnswer": "-12",
+            "hint": "Multiply both sides by 3."
+          }
+        ]
+      }
+    },
+    {
+      "id": "square_roots_intro",
+      "title": "Square Roots & Plus-Minus Principle",
+      "layer": 2,
+      "gradeLevel": "Grade 8",
+      "description": "Understanding principal square roots and solving x^2 = k with both positive and negative roots.",
+      "prerequisites": [
+        "perfect_squares_awareness",
+        "exponent_rules_basic"
+      ],
+      "probes": [
+        {
+          "id": "probe_sri_1",
+          "question": "Solve for x: x^2 = 25",
+          "options": [
+            "x = 5",
+            "x = -5",
+            "x = ±5",
+            "x = 12.5"
+          ],
+          "correctAnswer": "x = ±5",
+          "explanation": "Both 5^2 and (-5)^2 equal 25."
+        },
+        {
+          "id": "probe_sri_2",
+          "question": "How many real solutions does x^2 = -9 have?",
+          "options": [
+            "0",
+            "1",
+            "2",
+            "Infinitely many"
+          ],
+          "correctAnswer": "0",
+          "explanation": "No real number squares to a negative value."
+        }
+      ],
+      "misconceptions": [
+        "dropped_plus_minus_root"
+      ],
+      "remediation": {
+        "conceptSummary": "When taking the square root of both sides of x^2 = k (for k > 0), always include both roots: x = ±sqrt(k).",
+        "workedExample": "x^2 = 16 -> x = 4 or x = -4 (written x = ±4).",
+        "practiceItems": [
+          {
+            "id": "rem_sri_1",
+            "question": "Solve: x^2 = 49",
+            "options": [
+              "x = 7",
+              "x = ±7",
+              "x = -7",
+              "x = 24.5"
+            ],
+            "correctAnswer": "x = ±7",
+            "hint": "Include both +7 and -7."
+          },
+          {
+            "id": "rem_sri_2",
+            "question": "Solve: x^2 = 7",
+            "options": [
+              "x = 7",
+              "x = sqrt(7)",
+              "x = ±sqrt(7)",
+              "No solution"
+            ],
+            "correctAnswer": "x = ±sqrt(7)",
+            "hint": "7 is positive, so there are two real roots: ±sqrt(7)."
+          },
+          {
+            "id": "rem_sri_3",
+            "question": "Solve: x^2 = -4",
+            "options": [
+              "x = ±2",
+              "x = -2",
+              "No real solution",
+              "x = 2"
+            ],
+            "correctAnswer": "No real solution",
+            "hint": "A real square cannot be negative."
+          }
+        ]
+      }
+    },
+    {
+      "id": "simplifying_radicals",
+      "title": "Simplifying Radicals",
+      "layer": 2,
+      "gradeLevel": "Grade 8",
+      "description": "Extracting perfect square factors from under a radical: sqrt(a^2 * b) = |a|sqrt(b).",
+      "prerequisites": [
+        "square_roots_intro",
+        "prime_factorization"
+      ],
+      "probes": [
+        {
+          "id": "probe_sr_1",
+          "question": "Simplify: sqrt(50)",
+          "options": [
+            "5sqrt(2)",
+            "2sqrt(5)",
+            "25sqrt(2)",
+            "10sqrt(5)"
+          ],
+          "correctAnswer": "5sqrt(2)",
+          "explanation": "sqrt(25 * 2) = 5sqrt(2)."
+        },
+        {
+          "id": "probe_sr_2",
+          "question": "Evaluate: sqrt(9 + 16)",
+          "options": [
+            "7",
+            "5",
+            "25",
+            "12"
+          ],
+          "correctAnswer": "5",
+          "explanation": "Add inside the radical first: sqrt(25) = 5."
+        }
+      ],
+      "misconceptions": [
+        "radical_linear_split"
+      ],
+      "remediation": {
+        "conceptSummary": "Factor out the largest perfect square inside the radical, and never split sqrt(a + b) into sqrt(a) + sqrt(b).",
+        "workedExample": "sqrt(72) = sqrt(36 * 2) = 6sqrt(2).",
+        "practiceItems": [
+          {
+            "id": "rem_sr_1",
+            "question": "Simplify: sqrt(12)",
+            "options": [
+              "2sqrt(3)",
+              "3sqrt(2)",
+              "4sqrt(3)",
+              "6"
+            ],
+            "correctAnswer": "2sqrt(3)",
+            "hint": "12 = 4 * 3, and sqrt(4) = 2."
+          },
+          {
+            "id": "rem_sr_2",
+            "question": "Simplify: sqrt(45)",
+            "options": [
+              "3sqrt(5)",
+              "5sqrt(3)",
+              "9sqrt(5)",
+              "15"
+            ],
+            "correctAnswer": "3sqrt(5)",
+            "hint": "45 = 9 * 5, and sqrt(9) = 3."
+          },
+          {
+            "id": "rem_sr_3",
+            "question": "Evaluate: sqrt(36 + 64)",
+            "options": [
+              "14",
+              "10",
+              "100",
+              "28"
+            ],
+            "correctAnswer": "10",
+            "hint": "sqrt(100) = 10."
+          }
+        ]
+      }
+    },
+    {
+      "id": "radical_arithmetic",
+      "title": "Adding & Multiplying Radicals",
+      "layer": 2,
+      "gradeLevel": "Grade 8",
+      "description": "Combining like radicals and simplifying products/quotients involving square roots.",
+      "prerequisites": [
+        "simplifying_radicals",
+        "combining_like_terms"
+      ],
+      "probes": [
+        {
+          "id": "probe_ra_1",
+          "question": "Simplify: 3sqrt(2) + 5sqrt(2)",
+          "options": [
+            "8sqrt(2)",
+            "8sqrt(4)",
+            "15sqrt(2)",
+            "8"
+          ],
+          "correctAnswer": "8sqrt(2)",
+          "explanation": "Add coefficients of like radicals: 3 + 5 = 8."
+        },
+        {
+          "id": "probe_ra_2",
+          "question": "Simplify: (6 + 2sqrt(3)) / 2",
+          "options": [
+            "3 + 2sqrt(3)",
+            "6 + sqrt(3)",
+            "3 + sqrt(3)",
+            "4sqrt(3)"
+          ],
+          "correctAnswer": "3 + sqrt(3)",
+          "explanation": "Divide both terms in the numerator by 2."
+        }
+      ],
+      "misconceptions": [],
+      "remediation": {
+        "conceptSummary": "Combine radicals only when their radicands match, and divide every term in a numerator by the denominator.",
+        "workedExample": "(4 ± 2sqrt(5)) / 2 = 2 ± sqrt(5).",
+        "practiceItems": [
+          {
+            "id": "rem_ra_1",
+            "question": "Simplify: 7sqrt(3) - 2sqrt(3)",
+            "options": [
+              "5sqrt(3)",
+              "5",
+              "9sqrt(3)",
+              "5sqrt(0)"
+            ],
+            "correctAnswer": "5sqrt(3)",
+            "hint": "7 - 2 = 5."
+          },
+          {
+            "id": "rem_ra_2",
+            "question": "Simplify: (10 - 4sqrt(2)) / 2",
+            "options": [
+              "5 - 4sqrt(2)",
+              "10 - 2sqrt(2)",
+              "5 - 2sqrt(2)",
+              "3sqrt(2)"
+            ],
+            "correctAnswer": "5 - 2sqrt(2)",
+            "hint": "Divide both 10 and 4sqrt(2) by 2."
+          },
+          {
+            "id": "rem_ra_3",
+            "question": "Simplify: sqrt(8) + sqrt(2)",
+            "options": [
+              "sqrt(10)",
+              "3sqrt(2)",
+              "4sqrt(2)",
+              "2sqrt(2)"
+            ],
+            "correctAnswer": "3sqrt(2)",
+            "hint": "sqrt(8) = 2sqrt(2), so 2sqrt(2) + 1sqrt(2) = 3sqrt(2)."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcf_algebraic_terms",
+      "title": "GCF of Algebraic Monomials",
+      "layer": 2,
+      "gradeLevel": "Grade 7",
+      "description": "Finding the greatest common factor of coefficients and lowest variable powers.",
+      "prerequisites": [
+        "prime_factorization",
+        "exponent_laws_product_power"
+      ],
+      "probes": [
+        {
+          "id": "probe_gcf_1",
+          "question": "What is the GCF of 6x^2 and 9x?",
+          "options": [
+            "3x",
+            "3x^2",
+            "6x",
+            "18x^2"
+          ],
+          "correctAnswer": "3x",
+          "explanation": "GCD(6, 9) = 3 and lowest power of x is x^1."
+        },
+        {
+          "id": "probe_gcf_2",
+          "question": "What is the GCF of 12x^3 and 8x^2?",
+          "options": [
+            "4x^3",
+            "4x^2",
+            "2x^2",
+            "24x^3"
+          ],
+          "correctAnswer": "4x^2",
+          "explanation": "GCD(12, 8) = 4 and lowest power is x^2."
+        }
+      ],
+      "misconceptions": [],
+      "remediation": {
+        "conceptSummary": "The GCF of two monomials combines the GCD of their numerical coefficients with the smallest exponent of each shared variable.",
+        "workedExample": "GCF(10x^2, 15x) = 5x.",
+        "practiceItems": [
+          {
+            "id": "rem_gcf_1",
+            "question": "Find the GCF of 4x^2 and 10x.",
+            "options": [
+              "2x",
+              "2x^2",
+              "4x",
+              "20x^2"
+            ],
+            "correctAnswer": "2x",
+            "hint": "GCD(4, 10) = 2 and min(x^2, x) = x."
+          },
+          {
+            "id": "rem_gcf_2",
+            "question": "Find the GCF of 15x^3 and 25x^2.",
+            "options": [
+              "5x^2",
+              "5x^3",
+              "5x",
+              "15x^2"
+            ],
+            "correctAnswer": "5x^2",
+            "hint": "GCD(15, 25) = 5 and min power is x^2."
+          },
+          {
+            "id": "rem_gcf_3",
+            "question": "Find the GCF of 9x and 12.",
+            "options": [
+              "3",
+              "3x",
+              "9",
+              "36x"
+            ],
+            "correctAnswer": "3",
+            "hint": "12 has no x factor, so the GCF is 3."
+          }
+        ]
+      }
+    },
+    {
+      "id": "linear_equations_two_step",
+      "title": "Two-Step Linear Equations",
+      "layer": 3,
+      "gradeLevel": "Grade 7",
+      "description": "Solving ax + b = c by undoing addition/subtraction first, then multiplication/division.",
+      "prerequisites": [
+        "one_step_equations",
+        "signed_number_addition"
+      ],
+      "probes": [
+        {
+          "id": "probe_le2_1",
+          "question": "Solve for x: 3x - 5 = 10",
+          "options": [
+            "5",
+            "5/3",
+            "-5",
+            "15"
+          ],
+          "correctAnswer": "5",
+          "explanation": "3x = 15 -> x = 5."
+        },
+        {
+          "id": "probe_le2_2",
+          "question": "Solve for x: -2x + 7 = 1",
+          "options": [
+            "-3",
+            "3",
+            "4",
+            "-4"
+          ],
+          "correctAnswer": "3",
+          "explanation": "-2x = -6 -> x = 3."
+        }
+      ],
+      "misconceptions": [],
+      "remediation": {
+        "conceptSummary": "Isolate the variable term by adding or subtracting the constant first, then divide by the coefficient.",
+        "workedExample": "4x + 3 = 19 -> 4x = 16 -> x = 4.",
+        "practiceItems": [
+          {
+            "id": "rem_le2_1",
+            "question": "Solve: 2x + 9 = 3",
+            "options": [
+              "3",
+              "-3",
+              "6",
+              "-6"
+            ],
+            "correctAnswer": "-3",
+            "hint": "2x = -6 -> x = -3."
+          },
+          {
+            "id": "rem_le2_2",
+            "question": "Solve: 5x - 10 = 0",
+            "options": [
+              "2",
+              "-2",
+              "5",
+              "10"
+            ],
+            "correctAnswer": "2",
+            "hint": "5x = 10 -> x = 2."
+          },
+          {
+            "id": "rem_le2_3",
+            "question": "Solve: -3x + 6 = 0",
+            "options": [
+              "-2",
+              "2",
+              "3",
+              "-3"
+            ],
+            "correctAnswer": "2",
+            "hint": "-3x = -6 -> x = 2."
+          }
+        ]
+      }
+    },
+    {
+      "id": "linear_equations_multi_step",
+      "title": "Multi-Step Linear Equations & Transposing",
+      "layer": 3,
+      "gradeLevel": "Grade 8",
+      "description": "Solving equations with brackets and variables on both sides while flipping signs on transposition.",
+      "prerequisites": [
+        "linear_equations_two_step",
+        "expanding_brackets",
+        "combining_like_terms"
+      ],
+      "probes": [
+        {
+          "id": "probe_lems_1",
+          "question": "Solve for x: 5x - 4 = 2x + 11",
+          "options": [
+            "5",
+            "7/3",
+            "-5",
+            "15/7"
+          ],
+          "correctAnswer": "5",
+          "explanation": "3x = 15 -> x = 5."
+        },
+        {
+          "id": "probe_lems_2",
+          "question": "If 2x - 6 = 0, what is 2x?",
+          "options": [
+            "-6",
+            "6",
+            "3",
+            "-3"
+          ],
+          "correctAnswer": "6",
+          "explanation": "Transposing -6 across = changes its sign to +6."
+        }
+      ],
+      "misconceptions": [
+        "sign_flip_on_transpose"
+      ],
+      "remediation": {
+        "conceptSummary": "When moving a term across the equals sign, always reverse its sign. Expand brackets and combine like terms before collecting variables on one side.",
+        "workedExample": "3(x - 2) = x + 4 -> 3x - 6 = x + 4 -> 2x = 10 -> x = 5.",
+        "practiceItems": [
+          {
+            "id": "rem_lems_1",
+            "question": "Solve: 4x + 2 = x + 14",
+            "options": [
+              "4",
+              "3",
+              "16/5",
+              "-4"
+            ],
+            "correctAnswer": "4",
+            "hint": "3x = 12 -> x = 4."
+          },
+          {
+            "id": "rem_lems_2",
+            "question": "Solve: 2(x - 3) = 8",
+            "options": [
+              "7",
+              "1",
+              "5.5",
+              "-1"
+            ],
+            "correctAnswer": "7",
+            "hint": "2x - 6 = 8 -> 2x = 14 -> x = 7."
+          },
+          {
+            "id": "rem_lems_3",
+            "question": "Solve: 7 - x = 2x + 1",
+            "options": [
+              "2",
+              "-2",
+              "6",
+              "8/3"
+            ],
+            "correctAnswer": "2",
+            "hint": "6 = 3x -> x = 2."
+          }
+        ]
+      }
+    },
+    {
+      "id": "expanding_binomials_foil",
+      "title": "Multiplying Binomials (FOIL)",
+      "layer": 3,
+      "gradeLevel": "Grade 8",
+      "description": "Expanding products of two binomials (ax + b)(cx + d) and combining middle terms.",
+      "prerequisites": [
+        "expanding_brackets",
+        "combining_like_terms"
+      ],
+      "probes": [
+        {
+          "id": "probe_foil_1",
+          "question": "Expand: (x + 2)(x + 5)",
+          "options": [
+            "x^2 + 10",
+            "x^2 + 7x + 10",
+            "x^2 + 3x + 10",
+            "2x + 7"
+          ],
+          "correctAnswer": "x^2 + 7x + 10",
+          "explanation": "x^2 + 5x + 2x + 10 = x^2 + 7x + 10."
+        },
+        {
+          "id": "probe_foil_2",
+          "question": "Expand: (x - 3)(x + 4)",
+          "options": [
+            "x^2 + x - 12",
+            "x^2 - x - 12",
+            "x^2 - 12",
+            "x^2 + 7x - 12"
+          ],
+          "correctAnswer": "x^2 + x - 12",
+          "explanation": "x^2 + 4x - 3x - 12 = x^2 + x - 12."
+        }
+      ],
+      "misconceptions": [],
+      "remediation": {
+        "conceptSummary": "Multiply each term in the first binomial by each term in the second (First, Outer, Inner, Last), then combine the two middle terms.",
+        "workedExample": "(x - 2)(x + 5) = x^2 + 5x - 2x - 10 = x^2 + 3x - 10.",
+        "practiceItems": [
+          {
+            "id": "rem_foil_1",
+            "question": "Expand: (x + 1)(x + 6)",
+            "options": [
+              "x^2 + 6",
+              "x^2 + 7x + 6",
+              "x^2 + 5x + 6",
+              "x^2 + 6x + 1"
+            ],
+            "correctAnswer": "x^2 + 7x + 6",
+            "hint": "1x + 6x = 7x."
+          },
+          {
+            "id": "rem_foil_2",
+            "question": "Expand: (x - 4)(x - 2)",
+            "options": [
+              "x^2 - 6x + 8",
+              "x^2 + 6x + 8",
+              "x^2 - 6x - 8",
+              "x^2 + 8"
+            ],
+            "correctAnswer": "x^2 - 6x + 8",
+            "hint": "(-4)(-2) = +8 and -4x - 2x = -6x."
+          },
+          {
+            "id": "rem_foil_3",
+            "question": "Expand: (2x + 1)(x - 3)",
+            "options": [
+              "2x^2 - 5x - 3",
+              "2x^2 + 5x - 3",
+              "2x^2 - 3",
+              "2x^2 - 7x - 3"
+            ],
+            "correctAnswer": "2x^2 - 5x - 3",
+            "hint": "-6x + 1x = -5x."
+          }
+        ]
+      }
+    },
+    {
+      "id": "square_of_binomial",
+      "title": "Square of a Binomial",
+      "layer": 3,
+      "gradeLevel": "Grade 8",
+      "description": "Expanding (a ± b)^2 = a^2 ± 2ab + b^2 without dropping the 2ab middle term.",
+      "prerequisites": [
+        "expanding_binomials_foil",
+        "exponent_rules_basic"
+      ],
+      "probes": [
+        {
+          "id": "probe_sob_1",
+          "question": "Expand: (x + 3)^2",
+          "options": [
+            "x^2 + 9",
+            "x^2 + 3x + 9",
+            "x^2 + 6x + 9",
+            "2x + 6"
+          ],
+          "correctAnswer": "x^2 + 6x + 9",
+          "explanation": "(x + 3)(x + 3) = x^2 + 6x + 9."
+        },
+        {
+          "id": "probe_sob_2",
+          "question": "Expand: (x - 5)^2",
+          "options": [
+            "x^2 - 25",
+            "x^2 + 25",
+            "x^2 - 10x + 25",
+            "x^2 - 5x + 25"
+          ],
+          "correctAnswer": "x^2 - 10x + 25",
+          "explanation": "x^2 - 2(5)x + 5^2 = x^2 - 10x + 25."
+        }
+      ],
+      "misconceptions": [
+        "binomial_freshman_dream"
+      ],
+      "remediation": {
+        "conceptSummary": "Squaring a binomial never equals a^2 + b^2. Always include the middle term ±2ab: (a ± b)^2 = a^2 ± 2ab + b^2.",
+        "workedExample": "(x + 4)^2 = x^2 + 2(4)x + 16 = x^2 + 8x + 16.",
+        "practiceItems": [
+          {
+            "id": "rem_sob_1",
+            "question": "Expand: (x + 2)^2",
+            "options": [
+              "x^2 + 4",
+              "x^2 + 4x + 4",
+              "x^2 + 2x + 4",
+              "2x + 4"
+            ],
+            "correctAnswer": "x^2 + 4x + 4",
+            "hint": "Middle term is 2 * x * 2 = 4x."
+          },
+          {
+            "id": "rem_sob_2",
+            "question": "Expand: (x - 6)^2",
+            "options": [
+              "x^2 - 36",
+              "x^2 - 12x + 36",
+              "x^2 + 12x + 36",
+              "x^2 - 6x + 36"
+            ],
+            "correctAnswer": "x^2 - 12x + 36",
+            "hint": "(-6)^2 = +36 and 2(-6)x = -12x."
+          },
+          {
+            "id": "rem_sob_3",
+            "question": "Expand: (2x + 1)^2",
+            "options": [
+              "4x^2 + 1",
+              "4x^2 + 2x + 1",
+              "4x^2 + 4x + 1",
+              "2x^2 + 4x + 1"
+            ],
+            "correctAnswer": "4x^2 + 4x + 1",
+            "hint": "(2x)^2 + 2(2x)(1) + 1^2."
+          }
+        ]
+      }
+    },
+    {
+      "id": "difference_of_squares",
+      "title": "Difference of Squares",
+      "layer": 3,
+      "gradeLevel": "Grade 8",
+      "description": "Recognizing and factoring a^2 - b^2 = (a - b)(a + b).",
+      "prerequisites": [
+        "expanding_binomials_foil",
+        "square_roots_intro"
+      ],
+      "probes": [
+        {
+          "id": "probe_dos_1",
+          "question": "Factor completely: x^2 - 49",
+          "options": [
+            "(x - 7)^2",
+            "(x - 7)(x + 7)",
+            "(x + 7)^2",
+            "x(x - 49)"
+          ],
+          "correctAnswer": "(x - 7)(x + 7)",
+          "explanation": "a = x, b = 7 -> (x - 7)(x + 7)."
+        },
+        {
+          "id": "probe_dos_2",
+          "question": "Factor completely: 4x^2 - 9",
+          "options": [
+            "(2x - 3)(2x + 3)",
+            "(4x - 3)(x + 3)",
+            "(2x - 3)^2",
+            "(4x - 9)(x + 1)"
+          ],
+          "correctAnswer": "(2x - 3)(2x + 3)",
+          "explanation": "(2x)^2 - 3^2 = (2x - 3)(2x + 3)."
+        }
+      ],
+      "misconceptions": [],
+      "remediation": {
+        "conceptSummary": "A difference of two squares a^2 - b^2 always factors into conjugate pairs (a - b)(a + b). Note that a^2 + b^2 does not factor over real numbers.",
+        "workedExample": "9x^2 - 16 = (3x)^2 - 4^2 = (3x - 4)(3x + 4).",
+        "practiceItems": [
+          {
+            "id": "rem_dos_1",
+            "question": "Factor: x^2 - 25",
+            "options": [
+              "(x - 5)(x + 5)",
+              "(x - 5)^2",
+              "(x + 5)^2",
+              "x(x - 25)"
+            ],
+            "correctAnswer": "(x - 5)(x + 5)",
+            "hint": "25 = 5^2."
+          },
+          {
+            "id": "rem_dos_2",
+            "question": "Factor: x^2 - 1",
+            "options": [
+              "(x - 1)^2",
+              "(x - 1)(x + 1)",
+              "x(x - 1)",
+              "Cannot be factored"
+            ],
+            "correctAnswer": "(x - 1)(x + 1)",
+            "hint": "1 = 1^2."
+          },
+          {
+            "id": "rem_dos_3",
+            "question": "Factor: 9x^2 - 4",
+            "options": [
+              "(3x - 2)(3x + 2)",
+              "(9x - 2)(x + 2)",
+              "(3x - 2)^2",
+              "(3x - 4)(3x + 1)"
+            ],
+            "correctAnswer": "(3x - 2)(3x + 2)",
+            "hint": "(3x)^2 - 2^2."
+          }
+        ]
+      }
+    },
+    {
+      "id": "factoring_common_monomial",
+      "title": "Factoring Out a Common Monomial",
+      "layer": 3,
+      "gradeLevel": "Grade 8",
+      "description": "Factoring out the GCF from a polynomial expression.",
+      "prerequisites": [
+        "expanding_brackets",
+        "gcf_algebraic_terms"
+      ],
+      "probes": [
+        {
+          "id": "probe_fcm_1",
+          "question": "Factor: 6x^2 - 9x",
+          "options": [
+            "3x(2x - 3)",
+            "3(2x^2 - 3x)",
+            "x(6x - 9)",
+            "3x(2x + 3)"
+          ],
+          "correctAnswer": "3x(2x - 3)",
+          "explanation": "Factor out the GCF = 3x."
+        },
+        {
+          "id": "probe_fcm_2",
+          "question": "Factor: x^2 + 5x",
+          "options": [
+            "x(x + 5)",
+            "5(x^2 + x)",
+            "(x + 5)^2",
+            "x^2(1 + 5)"
+          ],
+          "correctAnswer": "x(x + 5)",
+          "explanation": "GCF is x."
+        }
+      ],
+      "misconceptions": [],
+      "remediation": {
+        "conceptSummary": "Find the GCF of all terms, write it in front of parentheses, and divide each term by the GCF.",
+        "workedExample": "4x^2 + 12x = 4x(x + 3).",
+        "practiceItems": [
+          {
+            "id": "rem_fcm_1",
+            "question": "Factor: 2x^2 + 8x",
+            "options": [
+              "2x(x + 4)",
+              "2(x^2 + 4x)",
+              "x(2x + 8)",
+              "2x(x + 8)"
+            ],
+            "correctAnswer": "2x(x + 4)",
+            "hint": "GCF is 2x."
+          },
+          {
+            "id": "rem_fcm_2",
+            "question": "Factor: x^2 - 7x",
+            "options": [
+              "x(x - 7)",
+              "(x - 7)^2",
+              "7x(x - 1)",
+              "x(x + 7)"
+            ],
+            "correctAnswer": "x(x - 7)",
+            "hint": "Factor out x."
+          },
+          {
+            "id": "rem_fcm_3",
+            "question": "Factor: 10x^2 - 5x",
+            "options": [
+              "5x(2x - 1)",
+              "5x(2x)",
+              "5(2x^2 - x)",
+              "10x(x - 5)"
+            ],
+            "correctAnswer": "5x(2x - 1)",
+            "hint": "5x / 5x = 1, never 0."
+          }
+        ]
+      }
+    },
+    {
+      "id": "factoring_by_grouping",
+      "title": "Factoring by Grouping",
+      "layer": 3,
+      "gradeLevel": "Grade 8",
+      "description": "Grouping four-term polynomials into two pairs with a common binomial factor.",
+      "prerequisites": [
+        "factoring_common_monomial",
+        "combining_like_terms"
+      ],
+      "probes": [
+        {
+          "id": "probe_fbg_1",
+          "question": "Factor by grouping: 2x^2 + 6x + x + 3",
+          "options": [
+            "(2x + 1)(x + 3)",
+            "(2x + 3)(x + 1)",
+            "(x + 6)(2x + 1)",
+            "2x(x + 3)"
+          ],
+          "correctAnswer": "(2x + 1)(x + 3)",
+          "explanation": "2x(x + 3) + 1(x + 3) = (2x + 1)(x + 3)."
+        },
+        {
+          "id": "probe_fbg_2",
+          "question": "Factor by grouping: x^2 - 5x + 2x - 10",
+          "options": [
+            "(x + 2)(x - 5)",
+            "(x - 2)(x + 5)",
+            "(x + 5)(x - 2)",
+            "(x - 10)(x + 1)"
+          ],
+          "correctAnswer": "(x + 2)(x - 5)",
+          "explanation": "x(x - 5) + 2(x - 5) = (x + 2)(x - 5)."
+        }
+      ],
+      "misconceptions": [],
+      "remediation": {
+        "conceptSummary": "Group the first two and last two terms, factor the GCF out of each pair, and factor out the matching binomial.",
+        "workedExample": "2x^2 - 6x + x - 3 = 2x(x - 3) + 1(x - 3) = (2x + 1)(x - 3).",
+        "practiceItems": [
+          {
+            "id": "rem_fbg_1",
+            "question": "Factor: x^2 + 3x + 4x + 12",
+            "options": [
+              "(x + 4)(x + 3)",
+              "(x + 12)(x + 1)",
+              "(x + 6)(x + 2)",
+              "(x - 4)(x - 3)"
+            ],
+            "correctAnswer": "(x + 4)(x + 3)",
+            "hint": "x(x + 3) + 4(x + 3)."
+          },
+          {
+            "id": "rem_fbg_2",
+            "question": "Factor: 3x^2 - 3x + 2x - 2",
+            "options": [
+              "(3x + 2)(x - 1)",
+              "(3x - 2)(x + 1)",
+              "(3x + 1)(x - 2)",
+              "(x + 2)(3x - 1)"
+            ],
+            "correctAnswer": "(3x + 2)(x - 1)",
+            "hint": "3x(x - 1) + 2(x - 1)."
+          },
+          {
+            "id": "rem_fbg_3",
+            "question": "Factor: 2x^2 + x - 6x - 3",
+            "options": [
+              "(x - 3)(2x + 1)",
+              "(x + 3)(2x - 1)",
+              "(2x - 3)(x + 1)",
+              "(x - 1)(2x + 3)"
+            ],
+            "correctAnswer": "(x - 3)(2x + 1)",
+            "hint": "x(2x + 1) - 3(2x + 1)."
+          }
+        ]
+      }
+    },
+    {
+      "id": "factoring_trinomials_monic",
+      "title": "Factoring Monic Trinomials (x^2 + bx + c)",
+      "layer": 3,
+      "gradeLevel": "Grade 8",
+      "description": "Factoring x^2 + bx + c into (x + p)(x + q) using integer factor pairs.",
+      "prerequisites": [
+        "expanding_binomials_foil",
+        "integer_factor_pairs"
+      ],
+      "probes": [
+        {
+          "id": "probe_ftm_1",
+          "question": "Factor: x^2 + 5x + 6",
+          "options": [
+            "(x + 2)(x + 3)",
+            "(x + 1)(x + 6)",
+            "(x - 2)(x - 3)",
+            "(x + 5)(x + 1)"
+          ],
+          "correctAnswer": "(x + 2)(x + 3)",
+          "explanation": "2 * 3 = 6 and 2 + 3 = 5."
+        },
+        {
+          "id": "probe_ftm_2",
+          "question": "Factor: x^2 - 2x - 15",
+          "options": [
+            "(x - 5)(x + 3)",
+            "(x + 5)(x - 3)",
+            "(x - 15)(x + 1)",
+            "(x - 5)(x - 3)"
+          ],
+          "correctAnswer": "(x - 5)(x + 3)",
+          "explanation": "(-5)(3) = -15 and -5 + 3 = -2."
+        }
+      ],
+      "misconceptions": [],
+      "remediation": {
+        "conceptSummary": "Find two integers p and q whose product is c and sum is b, then write (x + p)(x + q).",
+        "workedExample": "x^2 - x - 12 = (x - 4)(x + 3).",
+        "practiceItems": [
+          {
+            "id": "rem_ftm_1",
+            "question": "Factor: x^2 + 7x + 10",
+            "options": [
+              "(x + 2)(x + 5)",
+              "(x + 1)(x + 10)",
+              "(x - 2)(x - 5)",
+              "(x + 3)(x + 4)"
+            ],
+            "correctAnswer": "(x + 2)(x + 5)",
+            "hint": "2 + 5 = 7 and 2 * 5 = 10."
+          },
+          {
+            "id": "rem_ftm_2",
+            "question": "Factor: x^2 - 8x + 12",
+            "options": [
+              "(x - 2)(x - 6)",
+              "(x + 2)(x + 6)",
+              "(x - 3)(x - 4)",
+              "(x - 1)(x - 12)"
+            ],
+            "correctAnswer": "(x - 2)(x - 6)",
+            "hint": "(-2)(-6) = 12 and -2 - 6 = -8."
+          },
+          {
+            "id": "rem_ftm_3",
+            "question": "Factor: x^2 + 3x - 10",
+            "options": [
+              "(x + 5)(x - 2)",
+              "(x - 5)(x + 2)",
+              "(x + 10)(x - 1)",
+              "(x + 5)(x + 2)"
+            ],
+            "correctAnswer": "(x + 5)(x - 2)",
+            "hint": "5 * (-2) = -10 and 5 - 2 = 3."
+          }
+        ]
+      }
+    },
+    {
+      "id": "factoring_trinomials_general",
+      "title": "Factoring General Trinomials (ax^2 + bx + c)",
+      "layer": 3,
+      "gradeLevel": "Grade 9",
+      "description": "Factoring non-monic quadratics by splitting the middle term via ac-method and grouping.",
+      "prerequisites": [
+        "factoring_trinomials_monic",
+        "factoring_by_grouping"
+      ],
+      "probes": [
+        {
+          "id": "probe_ftg_1",
+          "question": "Factor: 2x^2 - 5x - 3",
+          "options": [
+            "(2x + 1)(x - 3)",
+            "(2x - 1)(x + 3)",
+            "(2x - 3)(x + 1)",
+            "(x - 3)(x + 1)"
+          ],
+          "correctAnswer": "(2x + 1)(x - 3)",
+          "explanation": "ac = -6; split -5x into -6x + x -> 2x(x - 3) + 1(x - 3)."
+        },
+        {
+          "id": "probe_ftg_2",
+          "question": "Factor: 3x^2 + 7x + 2",
+          "options": [
+            "(3x + 1)(x + 2)",
+            "(3x + 2)(x + 1)",
+            "(3x - 1)(x - 2)",
+            "(x + 3)(x + 2)"
+          ],
+          "correctAnswer": "(3x + 1)(x + 2)",
+          "explanation": "ac = 6; split 7x into 6x + x -> 3x(x + 2) + 1(x + 2)."
+        }
+      ],
+      "misconceptions": [],
+      "remediation": {
+        "conceptSummary": "Multiply a * c, find two integers that multiply to ac and add to b, split bx into those two terms, and factor by grouping.",
+        "workedExample": "2x^2 + 5x + 2: ac = 4 -> 4 + 1 = 5 -> 2x^2 + 4x + x + 2 = (2x + 1)(x + 2).",
+        "practiceItems": [
+          {
+            "id": "rem_ftg_1",
+            "question": "Factor: 2x^2 + 3x + 1",
+            "options": [
+              "(2x + 1)(x + 1)",
+              "(2x - 1)(x - 1)",
+              "(x + 2)(x + 1)",
+              "(2x + 3)(x + 1)"
+            ],
+            "correctAnswer": "(2x + 1)(x + 1)",
+            "hint": "ac = 2 -> 2 + 1 = 3."
+          },
+          {
+            "id": "rem_ftg_2",
+            "question": "Factor: 3x^2 - 5x - 2",
+            "options": [
+              "(3x + 1)(x - 2)",
+              "(3x - 1)(x + 2)",
+              "(3x - 2)(x + 1)",
+              "(x - 3)(3x + 2)"
+            ],
+            "correctAnswer": "(3x + 1)(x - 2)",
+            "hint": "ac = -6 -> -6 + 1 = -5."
+          },
+          {
+            "id": "rem_ftg_3",
+            "question": "Factor: 2x^2 - 7x + 3",
+            "options": [
+              "(2x - 1)(x - 3)",
+              "(2x + 1)(x + 3)",
+              "(2x - 3)(x - 1)",
+              "(x - 2)(2x - 3)"
+            ],
+            "correctAnswer": "(2x - 1)(x - 3)",
+            "hint": "ac = 6 -> -6 + (-1) = -7."
+          }
+        ]
+      }
+    },
+    {
+      "id": "zero_product_property",
+      "title": "Zero Product Property",
+      "layer": 3,
+      "gradeLevel": "Grade 8",
+      "description": "Using A * B = 0 to conclude A = 0 or B = 0, and avoiding misuse on non-zero right-hand sides.",
+      "prerequisites": [
+        "linear_equations_two_step",
+        "signed_number_multiplication"
+      ],
+      "probes": [
+        {
+          "id": "probe_zpp_1",
+          "question": "Solve: (2x + 1)(x - 3) = 0",
+          "options": [
+            "x = -1/2 or x = 3",
+            "x = 1/2 or x = -3",
+            "x = 1 or x = 3",
+            "x = -1 or x = 3"
+          ],
+          "correctAnswer": "x = -1/2 or x = 3",
+          "explanation": "Set 2x + 1 = 0 -> x = -1/2 and x - 3 = 0 -> x = 3."
+        },
+        {
+          "id": "probe_zpp_2",
+          "question": "Can you solve (x - 1)(x - 2) = 6 by setting x - 1 = 6?",
+          "options": [
+            "Yes",
+            "No, the right side must be 0 first",
+            "Only if x > 0",
+            "Yes, if x = 7"
+          ],
+          "correctAnswer": "No, the right side must be 0 first",
+          "explanation": "Zero Product Property only holds when the product equals 0."
+        }
+      ],
+      "misconceptions": [
+        "zero_product_constant_misuse"
+      ],
+      "remediation": {
+        "conceptSummary": "If A * B = 0, at least one factor must be 0. Never apply this rule when the right-hand side is non-zero.",
+        "workedExample": "(x + 4)(3x - 6) = 0 -> x = -4 or x = 2.",
+        "practiceItems": [
+          {
+            "id": "rem_zpp_1",
+            "question": "Solve: x(x - 8) = 0",
+            "options": [
+              "x = 8 only",
+              "x = 0 or x = 8",
+              "x = 0 or x = -8",
+              "x = -8"
+            ],
+            "correctAnswer": "x = 0 or x = 8",
+            "hint": "Set both x = 0 and x - 8 = 0."
+          },
+          {
+            "id": "rem_zpp_2",
+            "question": "Solve: (x + 5)(x - 1) = 0",
+            "options": [
+              "x = 5 or x = -1",
+              "x = -5 or x = 1",
+              "x = 5 or x = 1",
+              "x = -5 or x = -1"
+            ],
+            "correctAnswer": "x = -5 or x = 1",
+            "hint": "Flip signs when solving x + 5 = 0 and x - 1 = 0."
+          },
+          {
+            "id": "rem_zpp_3",
+            "question": "First step to solve (x - 2)(x + 1) = 4?",
+            "options": [
+              "Set x - 2 = 4",
+              "Expand and subtract 4 so RHS = 0",
+              "Divide by x + 1",
+              "Set x + 1 = 4"
+            ],
+            "correctAnswer": "Expand and subtract 4 so RHS = 0",
+            "hint": "Move 4 to the left so the equation equals 0."
+          }
+        ]
+      }
+    },
+    {
+      "id": "rational_expressions_simplifying",
+      "title": "Simplifying Rational Expressions",
+      "layer": 3,
+      "gradeLevel": "Grade 8",
+      "description": "Dividing entire numerators by denominators and canceling common factors properly.",
+      "prerequisites": [
+        "fraction_multiplication_division",
+        "factoring_common_monomial"
+      ],
+      "probes": [
+        {
+          "id": "probe_res_1",
+          "question": "Simplify: (6 + 4) / 2",
+          "options": [
+            "5",
+            "7",
+            "8",
+            "3"
+          ],
+          "correctAnswer": "5",
+          "explanation": "Divide the entire sum 10 by 2, or divide both 6 and 4 by 2."
+        },
+        {
+          "id": "probe_res_2",
+          "question": "Simplify: (4x + 8) / 4",
+          "options": [
+            "x + 8",
+            "4x + 2",
+            "x + 2",
+            "2x + 2"
+          ],
+          "correctAnswer": "x + 2",
+          "explanation": "Factor 4(x + 2)/4 = x + 2."
+        }
+      ],
+      "misconceptions": [
+        "quadratic_formula_2a_partial_divide"
+      ],
+      "remediation": {
+        "conceptSummary": "A fraction bar groups the entire numerator. Divide every term in the numerator by the denominator—never cancel just one term of a sum.",
+        "workedExample": "(6 ± 4) / 2 = 3 ± 2 -> 5 or 1.",
+        "practiceItems": [
+          {
+            "id": "rem_res_1",
+            "question": "Simplify: (8x - 12) / 4",
+            "options": [
+              "2x - 12",
+              "8x - 3",
+              "2x - 3",
+              "2x + 3"
+            ],
+            "correctAnswer": "2x - 3",
+            "hint": "Divide both 8x and -12 by 4."
+          },
+          {
+            "id": "rem_res_2",
+            "question": "Evaluate: (5 + 7) / 4",
+            "options": [
+              "3",
+              "5 + 7/4",
+              "12",
+              "7/4"
+            ],
+            "correctAnswer": "3",
+            "hint": "12 / 4 = 3."
+          },
+          {
+            "id": "rem_res_3",
+            "question": "Simplify: (10 ± 6) / 2",
+            "options": [
+              "5 ± 6",
+              "10 ± 3",
+              "5 ± 3",
+              "8 ± 3"
+            ],
+            "correctAnswer": "5 ± 3",
+            "hint": "Divide both 10 and 6 by 2."
+          }
+        ]
+      }
+    },
+    {
+      "id": "rational_equations_proportions",
+      "title": "Rational Equations & Cross-Multiplication",
+      "layer": 3,
+      "gradeLevel": "Grade 8",
+      "description": "Solving fractional equations by clearing denominators or cross-multiplying while checking domain restrictions.",
+      "prerequisites": [
+        "linear_equations_multi_step",
+        "equivalent_fractions"
+      ],
+      "probes": [
+        {
+          "id": "probe_rep_1",
+          "question": "Solve: x / 3 = (x + 2) / 5",
+          "options": [
+            "x = 3",
+            "x = 2",
+            "x = 6",
+            "x = -3"
+          ],
+          "correctAnswer": "x = 3",
+          "explanation": "5x = 3x + 6 -> 2x = 6 -> x = 3."
+        },
+        {
+          "id": "probe_rep_2",
+          "question": "What value of x is excluded from 1 / (x - 4) = 2?",
+          "options": [
+            "x = 0",
+            "x = 2",
+            "x = 4",
+            "x = -4"
+          ],
+          "correctAnswer": "x = 4",
+          "explanation": "Division by zero is undefined when x - 4 = 0."
+        }
+      ],
+      "misconceptions": [],
+      "remediation": {
+        "conceptSummary": "Cross-multiply proportions a/b = c/d to get ad = bc, and always reject solutions that make any denominator zero.",
+        "workedExample": "6 / x = 3 / 2 -> 3x = 12 -> x = 4.",
+        "practiceItems": [
+          {
+            "id": "rem_rep_1",
+            "question": "Solve: (x + 1) / 2 = 5 / 2",
+            "options": [
+              "4",
+              "5",
+              "6",
+              "3"
+            ],
+            "correctAnswer": "4",
+            "hint": "x + 1 = 5 -> x = 4."
+          },
+          {
+            "id": "rem_rep_2",
+            "question": "Solve: 12 / x = 4",
+            "options": [
+              "3",
+              "48",
+              "8",
+              "-3"
+            ],
+            "correctAnswer": "3",
+            "hint": "4x = 12 -> x = 3."
+          },
+          {
+            "id": "rem_rep_3",
+            "question": "Which value is excluded in 5 / (x + 2)?",
+            "options": [
+              "2",
+              "-2",
+              "0",
+              "5"
+            ],
+            "correctAnswer": "-2",
+            "hint": "x + 2 = 0 when x = -2."
+          }
+        ]
+      }
+    },
+    {
+      "id": "discriminant_roots",
+      "title": "Discriminant & Number of Real Roots",
+      "layer": 4,
+      "gradeLevel": "Grade 9",
+      "description": "Computing D = b^2 - 4ac accurately and interpreting D > 0, D = 0, and D < 0.",
+      "prerequisites": [
+        "square_roots_intro",
+        "substitution_evaluation",
+        "order_of_operations"
+      ],
+      "probes": [
+        {
+          "id": "probe_dr_1",
+          "question": "Compute the discriminant D = b^2 - 4ac for 2x^2 - 5x - 3 = 0.",
+          "options": [
+            "-1",
+            "1",
+            "49",
+            "-49"
+          ],
+          "correctAnswer": "49",
+          "explanation": "(-5)^2 - 4(2)(-3) = 25 + 24 = 49."
+        },
+        {
+          "id": "probe_dr_2",
+          "question": "If D = 0, how many distinct real roots does the quadratic have?",
+          "options": [
+            "0",
+            "1 (repeated root)",
+            "2",
+            "Infinitely many"
+          ],
+          "correctAnswer": "1 (repeated root)",
+          "explanation": "x = -b/(2a) gives one repeated real root."
+        }
+      ],
+      "misconceptions": [
+        "discriminant_minus_4ac_sign",
+        "squaring_negative_without_parens"
+      ],
+      "remediation": {
+        "conceptSummary": "In D = b^2 - 4ac, b^2 is always >= 0, and -4ac is positive whenever a and c have opposite signs.",
+        "workedExample": "For 2x^2 - 5x - 3 = 0: D = (-5)^2 - 4(2)(-3) = 25 + 24 = 49 > 0 (2 real roots).",
+        "practiceItems": [
+          {
+            "id": "rem_dr_1",
+            "question": "Find D for x^2 - 4x + 4 = 0.",
+            "options": [
+              "0",
+              "32",
+              "-32",
+              "16"
+            ],
+            "correctAnswer": "0",
+            "hint": "(-4)^2 - 4(1)(4) = 16 - 16 = 0."
+          },
+          {
+            "id": "rem_dr_2",
+            "question": "Find D for x^2 + 2x + 5 = 0.",
+            "options": [
+              "24",
+              "-16",
+              "16",
+              "-24"
+            ],
+            "correctAnswer": "-16",
+            "hint": "2^2 - 4(1)(5) = 4 - 20 = -16 (no real roots)."
+          },
+          {
+            "id": "rem_dr_3",
+            "question": "Find D for x^2 - 3x - 4 = 0.",
+            "options": [
+              "-7",
+              "25",
+              "7",
+              "-25"
+            ],
+            "correctAnswer": "25",
+            "hint": "(-3)^2 - 4(1)(-4) = 9 + 16 = 25."
+          }
+        ]
+      }
+    },
+    {
+      "id": "incomplete_quadratics",
+      "title": "Incomplete Quadratic Equations",
+      "layer": 4,
+      "gradeLevel": "Grade 8",
+      "description": "Solving ax^2 + c = 0 via square roots and ax^2 + bx = 0 via factoring without dividing by x.",
+      "prerequisites": [
+        "square_roots_intro",
+        "factoring_common_monomial",
+        "zero_product_property"
+      ],
+      "probes": [
+        {
+          "id": "probe_iq_1",
+          "question": "Solve: x^2 - 5x = 0",
+          "options": [
+            "x = 5 only",
+            "x = 0 or x = 5",
+            "x = 0 or x = -5",
+            "x = ±5"
+          ],
+          "correctAnswer": "x = 0 or x = 5",
+          "explanation": "Factor x(x - 5) = 0; never divide by x."
+        },
+        {
+          "id": "probe_iq_2",
+          "question": "Solve: 3x^2 - 27 = 0",
+          "options": [
+            "x = 3",
+            "x = ±3",
+            "x = 9",
+            "x = ±9"
+          ],
+          "correctAnswer": "x = ±3",
+          "explanation": "x^2 = 9 -> x = ±3."
+        }
+      ],
+      "misconceptions": [
+        "dividing_by_variable_lose_zero_root",
+        "dropped_plus_minus_root"
+      ],
+      "remediation": {
+        "conceptSummary": "For ax^2 + bx = 0, factor out x so you keep the x = 0 root. For ax^2 + c = 0, isolate x^2 and take ±sqrt.",
+        "workedExample": "2x^2 - 8x = 0 -> 2x(x - 4) = 0 -> x = 0 or x = 4.",
+        "practiceItems": [
+          {
+            "id": "rem_iq_1",
+            "question": "Solve: x^2 + 6x = 0",
+            "options": [
+              "x = -6",
+              "x = 0 or x = -6",
+              "x = 0 or x = 6",
+              "x = ±6"
+            ],
+            "correctAnswer": "x = 0 or x = -6",
+            "hint": "x(x + 6) = 0."
+          },
+          {
+            "id": "rem_iq_2",
+            "question": "Solve: 2x^2 - 32 = 0",
+            "options": [
+              "x = 4",
+              "x = ±4",
+              "x = ±16",
+              "x = 16"
+            ],
+            "correctAnswer": "x = ±4",
+            "hint": "x^2 = 16 -> x = ±4."
+          },
+          {
+            "id": "rem_iq_3",
+            "question": "Solve: 4x^2 = 12x",
+            "options": [
+              "x = 3",
+              "x = 0 or x = 3",
+              "x = 0 or x = -3",
+              "x = ±3"
+            ],
+            "correctAnswer": "x = 0 or x = 3",
+            "hint": "4x^2 - 12x = 4x(x - 3) = 0."
+          }
+        ]
+      }
+    },
+    {
+      "id": "factoring_quadratics",
+      "title": "Solving Quadratics by Factoring",
+      "layer": 4,
+      "gradeLevel": "Grade 8",
+      "description": "Rewriting ax^2 + bx + c = 0 in factored form and solving with the Zero Product Property.",
+      "prerequisites": [
+        "zero_product_property",
+        "factoring_trinomials_monic",
+        "factoring_trinomials_general"
+      ],
+      "probes": [
+        {
+          "id": "probe_fq_1",
+          "question": "Solve by factoring: x^2 - 5x + 6 = 0",
+          "options": [
+            "x = 2 or x = 3",
+            "x = -2 or x = -3",
+            "x = 1 or x = 6",
+            "x = -1 or x = -6"
+          ],
+          "correctAnswer": "x = 2 or x = 3",
+          "explanation": "(x - 2)(x - 3) = 0."
+        },
+        {
+          "id": "probe_fq_2",
+          "question": "Solve by factoring: 2x^2 - 5x - 3 = 0",
+          "options": [
+            "x = -1/2 or x = 3",
+            "x = 1/2 or x = -3",
+            "x = -1 or x = 3",
+            "x = 1/2 or x = 3"
+          ],
+          "correctAnswer": "x = -1/2 or x = 3",
+          "explanation": "(2x + 1)(x - 3) = 0."
+        }
+      ],
+      "misconceptions": [
+        "zero_product_constant_misuse"
+      ],
+      "remediation": {
+        "conceptSummary": "Move all terms to one side so the equation equals 0, factor completely, and set each factor equal to 0.",
+        "workedExample": "x^2 + 2x - 15 = 0 -> (x + 5)(x - 3) = 0 -> x = -5 or x = 3.",
+        "practiceItems": [
+          {
+            "id": "rem_fq_1",
+            "question": "Solve: x^2 - 9x + 14 = 0",
+            "options": [
+              "x = 2 or x = 7",
+              "x = -2 or x = -7",
+              "x = 1 or x = 14",
+              "x = -2 or x = 7"
+            ],
+            "correctAnswer": "x = 2 or x = 7",
+            "hint": "(x - 2)(x - 7) = 0."
+          },
+          {
+            "id": "rem_fq_2",
+            "question": "Solve: x^2 + 4x = 12",
+            "options": [
+              "x = 2 or x = -6",
+              "x = -2 or x = 6",
+              "x = 4 or x = 3",
+              "x = 12 or x = 8"
+            ],
+            "correctAnswer": "x = 2 or x = -6",
+            "hint": "x^2 + 4x - 12 = (x + 6)(x - 2) = 0."
+          },
+          {
+            "id": "rem_fq_3",
+            "question": "Solve: 3x^2 - 2x - 1 = 0",
+            "options": [
+              "x = -1/3 or x = 1",
+              "x = 1/3 or x = -1",
+              "x = 1 or x = -3",
+              "x = 3 or x = -1"
+            ],
+            "correctAnswer": "x = -1/3 or x = 1",
+            "hint": "(3x + 1)(x - 1) = 0."
+          }
+        ]
+      }
+    },
+    {
+      "id": "completing_the_square",
+      "title": "Completing the Square",
+      "layer": 4,
+      "gradeLevel": "Grade 9",
+      "description": "Transforming x^2 + bx + c = 0 into (x + b/2)^2 = k and solving with square roots.",
+      "prerequisites": [
+        "square_of_binomial",
+        "square_roots_intro",
+        "linear_equations_multi_step"
+      ],
+      "probes": [
+        {
+          "id": "probe_cts_1",
+          "question": "What number completes the square for x^2 + 8x + ___?",
+          "options": [
+            "4",
+            "8",
+            "16",
+            "64"
+          ],
+          "correctAnswer": "16",
+          "explanation": "(8/2)^2 = 4^2 = 16."
+        },
+        {
+          "id": "probe_cts_2",
+          "question": "Solve: (x + 3)^2 = 16",
+          "options": [
+            "x = 1 or x = -7",
+            "x = 1 only",
+            "x = 7 or x = -1",
+            "x = ±4"
+          ],
+          "correctAnswer": "x = 1 or x = -7",
+          "explanation": "x + 3 = ±4 -> x = 1 or x = -7."
+        }
+      ],
+      "misconceptions": [
+        "binomial_freshman_dream",
+        "dropped_plus_minus_root"
+      ],
+      "remediation": {
+        "conceptSummary": "To complete the square for x^2 + bx, add (b/2)^2 to both sides, rewrite as (x + b/2)^2, and take ±sqrt.",
+        "workedExample": "x^2 - 6x = 7 -> x^2 - 6x + 9 = 16 -> (x - 3)^2 = 16 -> x = 7 or x = -1.",
+        "practiceItems": [
+          {
+            "id": "rem_cts_1",
+            "question": "Complete the square: x^2 - 10x + ___",
+            "options": [
+              "25",
+              "100",
+              "5",
+              "-25"
+            ],
+            "correctAnswer": "25",
+            "hint": "(-10/2)^2 = 25."
+          },
+          {
+            "id": "rem_cts_2",
+            "question": "Solve: (x - 2)^2 = 9",
+            "options": [
+              "x = 5 or x = -1",
+              "x = 5 only",
+              "x = -5 or x = 1",
+              "x = ±3"
+            ],
+            "correctAnswer": "x = 5 or x = -1",
+            "hint": "x - 2 = ±3."
+          },
+          {
+            "id": "rem_cts_3",
+            "question": "Solve: x^2 + 4x = 5",
+            "options": [
+              "x = 1 or x = -5",
+              "x = -1 or x = 5",
+              "x = ±sqrt(5)",
+              "x = 1"
+            ],
+            "correctAnswer": "x = 1 or x = -5",
+            "hint": "(x + 2)^2 = 9 -> x + 2 = ±3."
           }
         ]
       }
@@ -36,19 +3073,246 @@
     {
       "id": "quadratic_formula",
       "title": "Quadratic Formula",
-      "layer": "target_topic",
-      "gradeLevel": "Grade 8-9",
+      "layer": 4,
+      "gradeLevel": "Grade 9",
       "description": "Solving ax^2 + bx + c = 0 using x = (-b ± sqrt(b^2 - 4ac)) / (2a).",
-      "prerequisites": ["signed_number_arithmetic"],
+      "prerequisites": [
+        "discriminant_roots",
+        "completing_the_square",
+        "rational_expressions_simplifying"
+      ],
       "probes": [
         {
           "id": "probe_qf_1",
-          "prompt": "For 2x^2 - 5x - 3 = 0, what is the value of -b in the quadratic formula?",
-          "expectedAnswer": "5",
-          "acceptableAnswers": ["5", "+5"]
+          "question": "For 2x^2 - 5x - 3 = 0, what is -b in the quadratic formula?",
+          "options": [
+            "-5",
+            "5",
+            "-2",
+            "3"
+          ],
+          "correctAnswer": "5",
+          "explanation": "-b = -(-5) = 5."
+        },
+        {
+          "id": "probe_qf_2",
+          "question": "Using x = (5 ± 7) / 4, what are the two roots?",
+          "options": [
+            "3 and -1/2",
+            "3 and 1/2",
+            "-3 and 1/2",
+            "12 and -2"
+          ],
+          "correctAnswer": "3 and -1/2",
+          "explanation": "(5+7)/4 = 3 and (5-7)/4 = -2/4 = -1/2."
         }
       ],
-      "misconceptions": ["quadratic_formula_sign_error"]
+      "misconceptions": [
+        "quadratic_formula_negate_b_error",
+        "quadratic_formula_2a_partial_divide"
+      ],
+      "remediation": {
+        "conceptSummary": "Substitute a, b, and c with parentheses into x = (-b ± sqrt(b^2 - 4ac)) / (2a), simplify inside the radical first, then divide the entire numerator by 2a.",
+        "workedExample": "2x^2 - 5x - 3 = 0 -> x = (5 ± sqrt(49))/4 = (5 ± 7)/4 -> x = 3 or x = -1/2.",
+        "practiceItems": [
+          {
+            "id": "rem_qf_1",
+            "question": "For x^2 - 6x + 5 = 0, what is -b / (2a)?",
+            "options": [
+              "-3",
+              "3",
+              "6",
+              "-6"
+            ],
+            "correctAnswer": "3",
+            "hint": "-(-6) / 2 = 3."
+          },
+          {
+            "id": "rem_qf_2",
+            "question": "Simplify: (-4 ± 6) / 2",
+            "options": [
+              "1 and -5",
+              "-1 and 5",
+              "2 and -10",
+              "-2 and 3"
+            ],
+            "correctAnswer": "1 and -5",
+            "hint": "2/2 = 1 and -10/2 = -5."
+          },
+          {
+            "id": "rem_qf_3",
+            "question": "Solve x^2 + 2x - 8 = 0 with the formula.",
+            "options": [
+              "2 and -4",
+              "-2 and 4",
+              "2 and 4",
+              "-2 and -4"
+            ],
+            "correctAnswer": "2 and -4",
+            "hint": "x = (-2 ± 6)/2 -> 2 or -4."
+          }
+        ]
+      }
+    },
+    {
+      "id": "vietas_formulas",
+      "title": "Vieta's Formulas (Sum & Product of Roots)",
+      "layer": 4,
+      "gradeLevel": "Grade 9",
+      "description": "Relating roots x1, x2 of ax^2 + bx + c = 0 via x1 + x2 = -b/a and x1 * x2 = c/a.",
+      "prerequisites": [
+        "quadratic_formula",
+        "fraction_multiplication_division"
+      ],
+      "probes": [
+        {
+          "id": "probe_vf_1",
+          "question": "For 2x^2 - 5x - 3 = 0, what is the sum of roots x1 + x2?",
+          "options": [
+            "-5/2",
+            "5/2",
+            "-3/2",
+            "3/2"
+          ],
+          "correctAnswer": "5/2",
+          "explanation": "-b/a = -(-5)/2 = 5/2."
+        },
+        {
+          "id": "probe_vf_2",
+          "question": "For 2x^2 - 5x - 3 = 0, what is the product of roots x1 * x2?",
+          "options": [
+            "-3/2",
+            "3/2",
+            "-5/2",
+            "5/2"
+          ],
+          "correctAnswer": "-3/2",
+          "explanation": "c/a = -3/2."
+        }
+      ],
+      "misconceptions": [],
+      "remediation": {
+        "conceptSummary": "For ax^2 + bx + c = 0 with real or complex roots, the sum is -b/a and the product is c/a.",
+        "workedExample": "Check 3 and -1/2 for 2x^2 - 5x - 3 = 0: 3 + (-1/2) = 5/2 and 3(-1/2) = -3/2.",
+        "practiceItems": [
+          {
+            "id": "rem_vf_1",
+            "question": "Sum of roots of x^2 - 7x + 10 = 0?",
+            "options": [
+              "-7",
+              "7",
+              "10",
+              "-10"
+            ],
+            "correctAnswer": "7",
+            "hint": "-(-7)/1 = 7."
+          },
+          {
+            "id": "rem_vf_2",
+            "question": "Product of roots of 3x^2 + 4x - 6 = 0?",
+            "options": [
+              "-2",
+              "2",
+              "-4/3",
+              "4/3"
+            ],
+            "correctAnswer": "-2",
+            "hint": "-6/3 = -2."
+          },
+          {
+            "id": "rem_vf_3",
+            "question": "If roots are 2 and 5, what is b in x^2 + bx + c = 0?",
+            "options": [
+              "7",
+              "-7",
+              "10",
+              "-10"
+            ],
+            "correctAnswer": "-7",
+            "hint": "Sum = 7 = -b -> b = -7."
+          }
+        ]
+      }
+    },
+    {
+      "id": "quadratic_word_problems",
+      "title": "Quadratic Modeling & Root Constraints",
+      "layer": 4,
+      "gradeLevel": "Grade 9",
+      "description": "Setting up quadratic equations from geometry/word contexts and rejecting extraneous negative roots.",
+      "prerequisites": [
+        "factoring_quadratics",
+        "quadratic_formula"
+      ],
+      "probes": [
+        {
+          "id": "probe_qwp_1",
+          "question": "A rectangle has width x and length x + 3, with area 28. Which equation models this?",
+          "options": [
+            "x(x + 3) = 28",
+            "2x + 3 = 28",
+            "x^2 + 3 = 28",
+            "x + x + 3 = 28"
+          ],
+          "correctAnswer": "x(x + 3) = 28",
+          "explanation": "Area = width * length."
+        },
+        {
+          "id": "probe_qwp_2",
+          "question": "If x(x + 3) = 28 gives x = 4 or x = -7, what is the width?",
+          "options": [
+            "4",
+            "-7",
+            "4 or -7",
+            "7"
+          ],
+          "correctAnswer": "4",
+          "explanation": "Physical width must be positive."
+        }
+      ],
+      "misconceptions": [],
+      "remediation": {
+        "conceptSummary": "Translate the context into a standard quadratic equation, solve it, and discard roots that violate physical constraints (such as negative lengths).",
+        "workedExample": "x(x + 3) = 28 -> x^2 + 3x - 28 = 0 -> (x + 7)(x - 4) = 0 -> width = 4.",
+        "practiceItems": [
+          {
+            "id": "rem_qwp_1",
+            "question": "Two consecutive positive integers have product 42. Smaller integer?",
+            "options": [
+              "6",
+              "-7",
+              "7",
+              "5"
+            ],
+            "correctAnswer": "6",
+            "hint": "n(n + 1) = 42 -> 6 * 7 = 42."
+          },
+          {
+            "id": "rem_qwp_2",
+            "question": "A square's area is 49 cm^2. Side length?",
+            "options": [
+              "7 cm",
+              "±7 cm",
+              "24.5 cm",
+              "14 cm"
+            ],
+            "correctAnswer": "7 cm",
+            "hint": "Length must be positive."
+          },
+          {
+            "id": "rem_qwp_3",
+            "question": "If height h = -t^2 + 4t, when does h = 0 after launch (t > 0)?",
+            "options": [
+              "t = 4",
+              "t = 0",
+              "t = 2",
+              "t = -4"
+            ],
+            "correctAnswer": "t = 4",
+            "hint": "-t(t - 4) = 0 -> t = 0 (launch) or t = 4 (landing)."
+          }
+        ]
+      }
     }
   ]
 }
