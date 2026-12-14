@@ -1,0 +1,21 @@
+{
+  "version": "0.1.0-scaffold",
+  "misconceptions": [
+    {
+      "id": "negative_square_sign_error",
+      "title": "Evaluating (-a)^2 as -a^2",
+      "description": "Treating (-a)^2 as -(a^2) instead of (-a)(-a).",
+      "exampleError": "(-3)^2 = -9",
+      "correctionHint": "Parentheses mean the negative sign is included in the base being squared.",
+      "relatedNodeIds": ["signed_number_arithmetic"]
+    },
+    {
+      "id": "quadratic_formula_sign_error",
+      "title": "Sign error in -b ± sqrt(D)",
+      "description": "Forgetting to negate a negative coefficient b when substituting into -b.",
+      "exampleError": "For b = -5, writing -5 instead of -(-5) = 5",
+      "correctionHint": "Always substitute b inside parentheses: -(b).",
+      "relatedNodeIds": ["quadratic_formula"]
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "version": "0.1.0-scaffold",
+  "presets": [
+    {
+      "id": "case-a-sign-error",
+      "label": "Case A: Sign Error Root",
+      "subtitle": "2x^2 - 5x - 3 = 0 -> (-3)^2 = -9",
+      "problem": "Solve for x: 2x^2 - 5x - 3 = 0",
+      "steps": [
+        "a = 2, b = -5, c = -3",
+        "x = (5 ± sqrt((-5)^2 - 4(2)(-3))) / 4",
+        "x = (5 ± sqrt(-25 + 24)) / 4"
+      ],
+      "expectedRootNodeId": "signed_number_arithmetic",
+      "description": "Student substitutes into the quadratic formula but evaluates (-5)^2 as -25."
+    }
+  ]
+}

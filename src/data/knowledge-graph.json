@@ -1,0 +1,54 @@
+{
+  "version": "0.1.0-scaffold",
+  "domain": "Grade 6-9 Algebra (Quadratic Equations Entry Point)",
+  "nodes": [
+    {
+      "id": "signed_number_arithmetic",
+      "title": "Signed Number Operations",
+      "layer": "foundational_prerequisites",
+      "gradeLevel": "Grade 6-7",
+      "description": "Adding, subtracting, multiplying, and squaring negative numbers accurately.",
+      "prerequisites": [],
+      "probes": [
+        {
+          "id": "probe_signed_1",
+          "prompt": "Evaluate: (-3)^2",
+          "expectedAnswer": "9",
+          "acceptableAnswers": ["9", "+9"]
+        }
+      ],
+      "misconceptions": ["negative_square_sign_error"],
+      "remediation": {
+        "summary": "Squaring a negative number multiplies two negatives, which yields a positive result.",
+        "keyRule": "(-a)^2 = (-a) * (-a) = a^2, whereas -a^2 = -(a * a).",
+        "workedExample": "(-3)^2 = (-3) * (-3) = 9",
+        "practiceItems": [
+          {
+            "id": "rem_signed_1",
+            "prompt": "Evaluate: (-5)^2",
+            "expectedAnswer": "25",
+            "acceptableAnswers": ["25", "+25"],
+            "explanation": "(-5) * (-5) = 25."
+          }
+        ]
+      }
+    },
+    {
+      "id": "quadratic_formula",
+      "title": "Quadratic Formula",
+      "layer": "target_topic",
+      "gradeLevel": "Grade 8-9",
+      "description": "Solving ax^2 + bx + c = 0 using x = (-b ± sqrt(b^2 - 4ac)) / (2a).",
+      "prerequisites": ["signed_number_arithmetic"],
+      "probes": [
+        {
+          "id": "probe_qf_1",
+          "prompt": "For 2x^2 - 5x - 3 = 0, what is the value of -b in the quadratic formula?",
+          "expectedAnswer": "5",
+          "acceptableAnswers": ["5", "+5"]
+        }
+      ],
+      "misconceptions": ["quadratic_formula_sign_error"]
+    }
+  ]
+}
