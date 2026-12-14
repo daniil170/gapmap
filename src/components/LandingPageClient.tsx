@@ -40,7 +40,7 @@ const HOW_IT_WORKS_STEPS = [
     title: "Deterministic Graph Descent",
     subtitle: "1-2 micro-probes per suspect node, capped at 5 probes",
     description:
-      "Claude maps the first error to candidate node IDs and a cataloged misconception. From there, pure deterministic code walks downward along prerequisite edges, using a visited-state cache to isolate the deepest unmastered root.",
+      "Google Gemini maps the first error to candidate node IDs and a cataloged misconception. From there, pure deterministic code walks downward along prerequisite edges, using a visited-state cache to isolate the deepest unmastered root.",
     detailTitle: "DAG Traversal State Machine",
     detailLines: [
       "Suspect: Quadratic Formula (Confidence: 0.88)",
@@ -85,10 +85,10 @@ const DEMO_CASES_PREVIEW = {
 const ARCHITECTURE_PILLARS = [
   {
     icon: Cpu,
-    title: "Claude Semantic Parser",
-    tag: "claude-sonnet-4-5",
+    title: "Gemini Semantic Parser",
+    tag: "gemini-2.5-flash",
     description:
-      "Analyzes student reasoning against fixed node and misconception catalogs. Outputs strict Zod-validated JSON with automatic retry.",
+      "Analyzes student reasoning against fixed node and misconception catalogs via Structured Outputs. Enforces strict Zod validation with automatic retry.",
   },
   {
     icon: GitBranch,

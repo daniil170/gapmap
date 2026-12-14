@@ -14,9 +14,9 @@ interface CheckQuestion {
 interface CheckResult {
   nodeId: string;
   nodeTitle: string;
-  prompt: string;
+  question: string;
   studentAnswer: string;
-  expectedAnswer: string;
+  correctAnswer: string;
   isCorrect: boolean;
 }
 
@@ -27,6 +27,14 @@ interface KnowledgeCheckPanelProps {
     updatedStates: Record<string, NodeState>
   ) => void;
 }
+
+const ADAPTIVE_NODE_IDS = [
+  "quadratic_formula",
+  "discriminant_roots",
+  "square_of_binomial",
+  "exponent_rules_basic",
+  "fraction_addition_unlike",
+];
 
 export function KnowledgeCheckPanel({
   nodes,
@@ -39,19 +47,25 @@ export function KnowledgeCheckPanel({
         items.push({ node, probe: node.probes[0] });
       }
     }
-    return items.slice(0, 5);
+    return items;
   }, [nodes]);
 
   const [selectedNodeId, setSelectedNodeId] = useState<string>("adaptive");
   const [started, setStarted] = useState(false);
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [answerInput, setAnswerInput] = useState("");
   const [results, setResults] = useState<CheckResult[]>([]);
 
   const activeQueue = useMemo(() => {
-    if (selectedNodeId === "adaptive") return availableQuestions;
+    if (selectedNodeId === "adaptive") {
+      const prioritized = availableQuestions.filter((q) =>
+        ADAPTIVE_NODE_IDS.includes(q.node.id)
+      );
+      return prioritized.length > 0
+        ? prioritized.slice(0, 5)
+        : availableQuestions.slice(0, 5);
+    }
     const match = availableQuestions.find((q) => q.node.id === selectedNodeId);
-    return match ? [match] : availableQuestions;
+    return match ? [match] : availableQuestions.slice(0, 5);
   }, [availableQuestions, selectedNodeId]);
 
   const currentQuestion = activeQueue[currentIndex] ?? null;
@@ -60,33 +74,27 @@ export function KnowledgeCheckPanel({
   const handleStart = () => {
     setStarted(true);
     setCurrentIndex(0);
-    setAnswerInput("");
     setResults([]);
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!currentQuestion || !answerInput.trim()) return;
+  const handleSelectOption = (option: string) => {
+    if (!currentQuestion) return;
 
-    const isCorrect = evaluateProbeResponse(
-      currentQuestion.probe,
-      answerInput
-    );
+    const isCorrect = evaluateProbeResponse(currentQuestion.probe, option);
 
     const nextResults: CheckResult[] = [
       ...results,
       {
         nodeId: currentQuestion.node.id,
         nodeTitle: currentQuestion.node.title,
-        prompt: currentQuestion.probe.prompt,
-        studentAnswer: answerInput.trim(),
-        expectedAnswer: currentQuestion.probe.expectedAnswer,
+        question: currentQuestion.probe.question,
+        studentAnswer: option,
+        correctAnswer: currentQuestion.probe.correctAnswer,
         isCorrect,
       },
     ];
 
     setResults(nextResults);
-    setAnswerInput("");
     const nextIdx = currentIndex + 1;
     setCurrentIndex(nextIdx);
 
@@ -120,7 +128,7 @@ export function KnowledgeCheckPanel({
         <div className="space-y-4">
           <p className="text-xs leading-relaxed text-[var(--text-muted)]">
             Run a quick prerequisite check without submitting a full solution.
-            Correct answers mark nodes green on your Understanding Map; misses
+            Correct answers mark nodes emerald on your Understanding Map; misses
             highlight foundational gaps in crimson.
           </p>
 
@@ -138,11 +146,11 @@ export function KnowledgeCheckPanel({
               className="w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-3 py-2 text-xs text-[var(--text-primary)] focus:border-[var(--accent-primary)] focus:outline-none"
             >
               <option value="adaptive">
-                Adaptive Prerequisite Check (Up to 5 Nodes)
+                Adaptive 5-Node Prerequisite Check
               </option>
               {availableQuestions.map((q) => (
                 <option key={q.node.id} value={q.node.id}>
-                  Single Node: {q.node.title}
+                  Single Node: {q.node.title} ({q.node.gradeLevel})
                 </option>
               ))}
             </select>
@@ -159,11 +167,10 @@ export function KnowledgeCheckPanel({
           </button>
         </div>
       ) : !isFinished && currentQuestion ? (
-        <motion.form
+        <motion.div
           key={currentQuestion.probe.id}
           initial={{ opacity: 0, x: 8 }}
           animate={{ opacity: 1, x: 0 }}
-          onSubmit={handleSubmit}
           className="space-y-4"
         >
           <div className="flex items-center justify-between text-xs">
@@ -176,25 +183,22 @@ export function KnowledgeCheckPanel({
           </div>
 
           <div className="rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-3.5 text-sm font-medium text-[var(--text-primary)]">
-            {currentQuestion.probe.prompt}
+            {currentQuestion.probe.question}
           </div>
 
-          <div className="flex gap-2">
-            <input
-              type="text"
-              value={answerInput}
-              onChange={(e) => setAnswerInput(e.target.value)}
-              placeholder="Enter your answer..."
-              className="flex-1 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-3 py-2 text-sm text-[var(--text-primary)] focus:border-[var(--accent-primary)] focus:outline-none"
-            />
-            <button
-              type="submit"
-              className="rounded-lg bg-[var(--accent-primary)] px-4 py-2 text-xs font-semibold text-[var(--accent-foreground)] transition-colors hover:bg-[var(--accent-secondary)]"
-            >
-              Check
-            </button>
+          <div className="grid gap-2 sm:grid-cols-2">
+            {currentQuestion.probe.options.map((opt) => (
+              <button
+                key={opt}
+                type="button"
+                onClick={() => handleSelectOption(opt)}
+                className="rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface-elevated)] px-3 py-2 text-left font-mono text-xs font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--accent-primary)] hover:bg-[var(--accent-soft)]"
+              >
+                {opt}
+              </button>
+            ))}
           </div>
-        </motion.form>
+        </motion.div>
       ) : (
         <div className="space-y-4">
           <div className="space-y-2">
@@ -208,7 +212,7 @@ export function KnowledgeCheckPanel({
                     {r.nodeTitle}
                   </p>
                   <p className="mt-0.5 text-[var(--text-muted)]">
-                    Your answer: {r.studentAnswer} (Expected: {r.expectedAnswer})
+                    Your answer: {r.studentAnswer} (Expected: {r.correctAnswer})
                   </p>
                 </div>
                 {r.isCorrect ? (

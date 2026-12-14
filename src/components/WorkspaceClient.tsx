@@ -1,6 +1,15 @@
 "use client";
 
-import { ArrowLeft, Compass, Target } from "lucide-react";
+import {
+  ArrowLeft,
+  Compass,
+  Cpu,
+  Plus,
+  Search,
+  ShieldCheck,
+  Target,
+  Trash2,
+} from "lucide-react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useMemo, useState } from "react";
@@ -15,8 +24,18 @@ import { useProgress } from "./ProgressProvider";
 import { RemediationCard } from "./RemediationCard";
 import { ThemeToggle } from "./ThemeToggle";
 import { UnderstandingMap } from "./UnderstandingMap";
-import { loadDemoPresets, loadKnowledgeGraph } from "@/lib/graph/loader";
+import {
+  getKnowledgeNodeMap,
+  loadDemoPresets,
+  loadKnowledgeGraph,
+} from "@/lib/graph/loader";
+import {
+  initializeDiagnosticSession,
+  submitProbeAnswer,
+} from "@/lib/graph/traversal";
+import { DiagnoseApiResponse } from "@/types/diagnosis";
 import { NodeState } from "@/types/graph";
+import { DiagnosticSession } from "@/types/session";
 
 export function WorkspaceClient() {
   const searchParams = useSearchParams();
@@ -24,9 +43,14 @@ export function WorkspaceClient() {
   const initialPresetId = searchParams.get("preset");
 
   const nodes = useMemo(() => loadKnowledgeGraph(), []);
+  const nodeMap = useMemo(() => getKnowledgeNodeMap(), []);
   const presets = useMemo(() => loadDemoPresets(), []);
-  const { progress, recordKnowledgeCheckBatch, recordRootGapResolved } =
-    useProgress();
+  const {
+    progress,
+    recordProbeOutcome,
+    recordKnowledgeCheckBatch,
+    recordRootGapResolved,
+  } = useProgress();
 
   const initialPreset = useMemo(
     () => presets.find((p) => p.id === initialPresetId) ?? presets[0] ?? null,
@@ -38,12 +62,20 @@ export function WorkspaceClient() {
   const [problem, setProblem] = useState(
     initialPreset?.problem ?? "Solve for x: 2x^2 - 5x - 3 = 0"
   );
-  const [stepDraft, setStepDraft] = useState(
-    initialPreset?.steps[initialPreset.steps.length - 1] ?? ""
+  const [steps, setSteps] = useState<string[]>(
+    initialPreset?.steps ?? [
+      "a = 2, b = -5, c = -3",
+      "D = (-5)^2 - 4(2)(-3)",
+      "D = -25 + 24 = -1",
+    ]
   );
-  const [liveNodeStates, setLiveNodeStates] = useState<
-    Record<string, NodeState>
-  >({});
+  const [isAnalyzing, setIsAnalyzing] = useState(false);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [analysisResult, setAnalysisResult] =
+    useState<DiagnoseApiResponse | null>(null);
+  const [session, setSession] = useState<DiagnosticSession | null>(null);
+  const [selectedNodeId, setSelectedNodeId] = useState<string | null>(null);
+  const [checkStates, setCheckStates] = useState<Record<string, NodeState>>({});
 
   const mergedNodeStates = useMemo(() => {
     const map: Record<string, NodeState> = {};
@@ -56,11 +88,117 @@ export function WorkspaceClient() {
     for (const id of progress.gapNodeIds) {
       if (map[id]) map[id] = "gap";
     }
-    for (const [id, state] of Object.entries(liveNodeStates)) {
+    for (const [id, state] of Object.entries(checkStates)) {
       map[id] = state;
     }
+    if (session) {
+      for (const [id, state] of Object.entries(session.nodeStates)) {
+        if (state !== "unknown") {
+          map[id] = state;
+        }
+      }
+    }
     return map;
-  }, [nodes, progress.masteredNodeIds, progress.gapNodeIds, liveNodeStates]);
+  }, [
+    nodes,
+    progress.masteredNodeIds,
+    progress.gapNodeIds,
+    checkStates,
+    session,
+  ]);
+
+  const activeNode = session?.activeNodeId
+    ? (nodeMap.get(session.activeNodeId) ?? null)
+    : null;
+  const activeProbe =
+    activeNode?.probes.find((p) => p.id === session?.activeProbeId) ?? null;
+
+  const inspectedNodeId =
+    session?.rootGapNodeId ?? selectedNodeId ?? null;
+  const inspectedNode = inspectedNodeId
+    ? (nodeMap.get(inspectedNodeId) ?? null)
+    : null;
+
+  const handleAnalyze = async () => {
+    const cleanedSteps = steps.map((s) => s.trim()).filter(Boolean);
+    if (!problem.trim() || cleanedSteps.length === 0) {
+      setErrorMessage("Enter a problem statement and at least one step.");
+      return;
+    }
+
+    setIsAnalyzing(true);
+    setErrorMessage(null);
+
+    try {
+      const response = await fetch("/api/diagnose", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          problem: problem.trim(),
+          steps: cleanedSteps,
+        }),
+      });
+
+      const data = (await response.json()) as DiagnoseApiResponse & {
+        error?: string;
+      };
+
+      if (!response.ok) {
+        throw new Error(data.error ?? "Diagnostic request failed.");
+      }
+
+      setAnalysisResult(data);
+      const nextSession = initializeDiagnosticSession({
+        sessionId: `sess_${Date.now()}`,
+        problem: problem.trim(),
+        steps: cleanedSteps,
+        diagnosis: data.diagnosis,
+        nodes,
+      });
+      setSession(nextSession);
+      setSelectedNodeId(nextSession.activeNodeId);
+    } catch (err) {
+      setErrorMessage(
+        err instanceof Error ? err.message : "Failed to analyze solution."
+      );
+    } finally {
+      setIsAnalyzing(false);
+    }
+  };
+
+  const handleProbeSubmit = (answer: string) => {
+    if (!session || !session.activeNodeId) return;
+    const prevNodeId = session.activeNodeId;
+    const nextSession = submitProbeAnswer({
+      session,
+      studentAnswer: answer,
+      nodes,
+    });
+    const lastRecord =
+      nextSession.probeHistory[nextSession.probeHistory.length - 1];
+    if (lastRecord) {
+      recordProbeOutcome(prevNodeId, lastRecord.isCorrect);
+    }
+    setSession(nextSession);
+    if (nextSession.rootGapNodeId) {
+      setSelectedNodeId(nextSession.rootGapNodeId);
+    }
+  };
+
+  const handleMarkRemediationMastered = (nodeId: string) => {
+    recordRootGapResolved(nodeId);
+    if (session) {
+      setSession({
+        ...session,
+        phase: "completed",
+        nodeStates: {
+          ...session.nodeStates,
+          [nodeId]: "mastered",
+        },
+        remediationCompletedIds: [...session.remediationCompletedIds, nodeId],
+      });
+    }
+  };
 
   return (
     <div className="min-h-screen bg-[var(--bg-canvas)] text-[var(--text-primary)]">
@@ -142,7 +280,11 @@ export function WorkspaceClient() {
               onSelectPreset={(preset) => {
                 setMode("diagnose");
                 setProblem(preset.problem);
-                setStepDraft(preset.steps[preset.steps.length - 1] ?? "");
+                setSteps([...preset.steps]);
+                setAnalysisResult(null);
+                setSession(null);
+                setSelectedNodeId(null);
+                setErrorMessage(null);
               }}
             />
           </div>
@@ -155,7 +297,7 @@ export function WorkspaceClient() {
                 nodes={nodes}
                 onBatchComplete={(results, updatedStates) => {
                   recordKnowledgeCheckBatch(results);
-                  setLiveNodeStates((prev) => ({ ...prev, ...updatedStates }));
+                  setCheckStates((prev) => ({ ...prev, ...updatedStates }));
                 }}
               />
             ) : (
@@ -175,28 +317,124 @@ export function WorkspaceClient() {
                     className="mb-4 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-3 py-2 font-mono text-sm text-[var(--text-primary)] focus:border-[var(--accent-primary)] focus:outline-none"
                   />
 
-                  <p className="mb-1.5 font-mono text-[11px] uppercase tracking-wider text-[var(--text-muted)]">
-                    Student Solution Step
-                  </p>
-                  <MathInputToolbar
-                    value={stepDraft}
-                    onChange={setStepDraft}
-                  />
+                  <div className="mb-2 flex items-center justify-between">
+                    <p className="font-mono text-[11px] uppercase tracking-wider text-[var(--text-muted)]">
+                      Student Solution Steps
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => setSteps((prev) => [...prev, ""])}
+                      className="inline-flex items-center gap-1 rounded border border-[var(--border-hairline)] bg-[var(--bg-surface-elevated)] px-2 py-0.5 text-[11px] font-medium text-[var(--text-primary)] hover:border-[var(--border-strong)]"
+                    >
+                      <Plus className="h-3 w-3" />
+                      <span>Add Step</span>
+                    </button>
+                  </div>
+
+                  <div className="space-y-3">
+                    {steps.map((stepValue, idx) => (
+                      <div key={idx} className="space-y-1">
+                        <div className="flex items-center justify-between text-[11px] text-[var(--text-muted)]">
+                          <span className="font-mono">Step {idx + 1}</span>
+                          {steps.length > 1 ? (
+                            <button
+                              type="button"
+                              onClick={() =>
+                                setSteps((prev) =>
+                                  prev.filter((_, i) => i !== idx)
+                                )
+                              }
+                              aria-label={`Remove step ${idx + 1}`}
+                              className="text-[var(--text-muted)] hover:text-rose-400"
+                            >
+                              <Trash2 className="h-3 w-3" />
+                            </button>
+                          ) : null}
+                        </div>
+                        <MathInputToolbar
+                          value={stepValue}
+                          onChange={(nextVal) =>
+                            setSteps((prev) =>
+                              prev.map((s, i) => (i === idx ? nextVal : s))
+                            )
+                          }
+                          placeholder={`Enter step ${idx + 1}...`}
+                        />
+                      </div>
+                    ))}
+                  </div>
+
+                  {errorMessage ? (
+                    <p className="mt-3 rounded-lg border border-rose-500/40 bg-rose-500/10 px-3 py-2 text-xs text-rose-400">
+                      {errorMessage}
+                    </p>
+                  ) : null}
+
+                  <button
+                    type="button"
+                    onClick={handleAnalyze}
+                    disabled={isAnalyzing}
+                    className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[var(--accent-primary)] px-4 py-2.5 text-xs font-semibold text-[var(--accent-foreground)] transition-colors hover:bg-[var(--accent-secondary)] disabled:opacity-60"
+                  >
+                    <Search className="h-3.5 w-3.5" />
+                    <span>
+                      {isAnalyzing
+                        ? "Analyzing Steps..."
+                        : "Analyze Steps & Trace Root Gap"}
+                    </span>
+                  </button>
                 </div>
 
+                {analysisResult ? (
+                  <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4 text-xs">
+                    <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+                      <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider text-[var(--accent-primary)]">
+                        <Cpu className="h-3.5 w-3.5" />
+                        <span>
+                          {analysisResult.mode === "gemini"
+                            ? "Gemini 2.5 Flash"
+                            : "Deterministic Fallback"}
+                        </span>
+                      </span>
+                      <span className="inline-flex items-center gap-1 font-mono text-[10px] text-emerald-400">
+                        <ShieldCheck className="h-3.5 w-3.5" />
+                        <span>
+                          {analysisResult.quoteVerification.verified
+                            ? `Quote Verified (Step ${analysisResult.quoteVerification.matchedStepIndex})`
+                            : "Quote Unverified"}
+                        </span>
+                      </span>
+                    </div>
+                    <p className="leading-relaxed text-[var(--text-primary)]">
+                      {analysisResult.diagnosis.summary}
+                    </p>
+                    {analysisResult.diagnosis.evidence_quote ? (
+                      <p className="mt-2 rounded border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-2.5 py-1.5 font-mono text-[11px] text-[var(--text-muted)]">
+                        Evidence: &ldquo;{analysisResult.diagnosis.evidence_quote}
+                        &rdquo;
+                      </p>
+                    ) : null}
+                  </div>
+                ) : null}
+
                 <ProbePanel
-                  activeNodeTitle={null}
-                  activeProbe={null}
-                  probeHistory={[]}
-                  probesAsked={0}
-                  maxProbes={5}
-                  onSubmitAnswer={() => undefined}
+                  activeNodeTitle={activeNode?.title ?? null}
+                  activeProbe={activeProbe}
+                  probeHistory={session?.probeHistory ?? []}
+                  probesAsked={session?.probesAsked ?? 0}
+                  maxProbes={session?.maxProbes ?? 5}
+                  onSubmitAnswer={handleProbeSubmit}
                 />
 
                 <RemediationCard
-                  node={null}
-                  remediation={null}
-                  onMarkMastered={recordRootGapResolved}
+                  key={inspectedNode?.id ?? "none"}
+                  node={inspectedNode}
+                  isMastered={
+                    inspectedNode
+                      ? mergedNodeStates[inspectedNode.id] === "mastered"
+                      : false
+                  }
+                  onMarkMastered={handleMarkRemediationMastered}
                 />
               </>
             )}
@@ -206,8 +444,10 @@ export function WorkspaceClient() {
             <UnderstandingMap
               nodes={nodes}
               nodeStates={mergedNodeStates}
-              symptomToRootPath={[]}
-              rootGapNodeId={null}
+              symptomToRootPath={session?.symptomToRootPath ?? []}
+              rootGapNodeId={session?.rootGapNodeId ?? null}
+              selectedNodeId={selectedNodeId}
+              onSelectNode={(nodeId) => setSelectedNodeId(nodeId)}
             />
           </div>
         </div>

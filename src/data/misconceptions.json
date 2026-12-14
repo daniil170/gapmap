@@ -1,21 +1,131 @@
 {
-  "version": "0.1.0-scaffold",
+  "version": "1.0.0",
   "misconceptions": [
     {
-      "id": "negative_square_sign_error",
-      "title": "Evaluating (-a)^2 as -a^2",
-      "description": "Treating (-a)^2 as -(a^2) instead of (-a)(-a).",
-      "exampleError": "(-3)^2 = -9",
-      "correctionHint": "Parentheses mean the negative sign is included in the base being squared.",
-      "relatedNodeIds": ["signed_number_arithmetic"]
+      "id": "squaring_negative_without_parens",
+      "title": "Squaring a Negative Base as Negative",
+      "description": "Evaluating (-a)^2 as -a^2 instead of (-a)(-a) = a^2, treating the negative sign as outside the exponent.",
+      "exampleError": "(-5)^2 = -25",
+      "correctionHint": "When a negative number is inside parentheses, the negative sign is squared too: (-5)(-5) = 25.",
+      "targetNodeId": "exponent_rules_basic",
+      "triggerPattern": "(-\\d+)\\^2\\s*=\\s*-\\d+|-\\d+\\^2\\s*=\\s*-\\d+"
     },
     {
-      "id": "quadratic_formula_sign_error",
-      "title": "Sign error in -b ± sqrt(D)",
-      "description": "Forgetting to negate a negative coefficient b when substituting into -b.",
-      "exampleError": "For b = -5, writing -5 instead of -(-5) = 5",
-      "correctionHint": "Always substitute b inside parentheses: -(b).",
-      "relatedNodeIds": ["quadratic_formula"]
+      "id": "binomial_freshman_dream",
+      "title": "Freshman's Dream Binomial Expansion",
+      "description": "Distributing the exponent over addition or subtraction: (a + b)^2 = a^2 + b^2, omitting the middle 2ab term.",
+      "exampleError": "(x + 3)^2 = x^2 + 9",
+      "correctionHint": "Square a binomial by multiplying (a + b)(a + b), which produces a^2 + 2ab + b^2.",
+      "targetNodeId": "square_of_binomial",
+      "triggerPattern": "\\(x\\s*[+-]\\s*\\d+\\)\\^2\\s*=\\s*x\\^2\\s*[+-]\\s*\\d+"
+    },
+    {
+      "id": "distributive_sign_error",
+      "title": "Sign Error When Distributing a Negative",
+      "description": "Forgetting to flip the sign of the second term when multiplying a bracket by a negative factor.",
+      "exampleError": "-3(2x - 5) = -6x - 15",
+      "correctionHint": "Multiply the negative factor by every term inside the parentheses, including its sign: (-3)(-5) = +15.",
+      "targetNodeId": "expanding_brackets",
+      "triggerPattern": "-\\d+\\([^)]*-"
+    },
+    {
+      "id": "omitted_second_term_distribution",
+      "title": "Dropping the Second Term in Distribution",
+      "description": "Multiplying the outside factor only by the first term inside parentheses and leaving the second term unchanged.",
+      "exampleError": "3(x + 4) = 3x + 4",
+      "correctionHint": "The distributive law applies to every term inside the parentheses: a(b + c) = ab + ac.",
+      "targetNodeId": "expanding_brackets",
+      "triggerPattern": "\\d+\\(x\\s*[+-]\\s*\\d+\\)"
+    },
+    {
+      "id": "sign_flip_on_transpose",
+      "title": "Forgetting Sign Flip When Transposing",
+      "description": "Moving a term across the equals sign without changing its sign (failing to apply the inverse operation to both sides).",
+      "exampleError": "2x - 6 = 0 -> 2x = -6",
+      "correctionHint": "Moving a term to the other side requires adding its opposite to both sides.",
+      "targetNodeId": "linear_equations_multi_step",
+      "triggerPattern": "=\\s*-?\\d+"
+    },
+    {
+      "id": "dropped_plus_minus_root",
+      "title": "Omitting Plus-Minus When Taking Square Roots",
+      "description": "Taking only the positive square root when solving x^2 = k, missing the negative solution.",
+      "exampleError": "x^2 = 16 -> x = 4",
+      "correctionHint": "Both positive and negative values square to a positive number: x^2 = k gives x = ±sqrt(k).",
+      "targetNodeId": "square_roots_intro",
+      "triggerPattern": "x\\^2\\s*=\\s*\\d+"
+    },
+    {
+      "id": "dividing_by_variable_lose_zero_root",
+      "title": "Dividing Both Sides by x and Losing Root x = 0",
+      "description": "Dividing an equation like ax^2 + bx = 0 by x, which silently discards the valid solution x = 0.",
+      "exampleError": "x^2 - 5x = 0 -> x - 5 = 0 -> x = 5",
+      "correctionHint": "Factor out x instead of dividing by it: x(x - 5) = 0 yields x = 0 or x = 5.",
+      "targetNodeId": "incomplete_quadratics",
+      "triggerPattern": "x\\^2\\s*[+-]\\s*\\d*x\\s*=\\s*0"
+    },
+    {
+      "id": "discriminant_minus_4ac_sign",
+      "title": "Sign Error in -4ac Inside Discriminant",
+      "description": "Miscomputing the sign of -4ac when c is negative, turning +4|ac| into -4|ac|.",
+      "exampleError": "b^2 - 4(2)(-3) = 25 - 24 = 1",
+      "correctionHint": "When a > 0 and c < 0, -4ac is positive because negative times negative is positive.",
+      "targetNodeId": "discriminant_roots",
+      "triggerPattern": "-\\s*4\\([^)]*\\)\\(-"
+    },
+    {
+      "id": "quadratic_formula_negate_b_error",
+      "title": "Sign Error in -b Term of Quadratic Formula",
+      "description": "Substituting b directly instead of -b when b is negative.",
+      "exampleError": "For b = -5, writing x = (-5 ± sqrt(D)) / 4",
+      "correctionHint": "Always wrap b in parentheses when substituting into -b: -(-5) = +5.",
+      "targetNodeId": "quadratic_formula",
+      "triggerPattern": "x\\s*=\\s*\\(-\\d+"
+    },
+    {
+      "id": "quadratic_formula_2a_partial_divide",
+      "title": "Dividing Only One Term by 2a",
+      "description": "Dividing only sqrt(D) or only -b by 2a instead of dividing the entire numerator (-b ± sqrt(D)).",
+      "exampleError": "x = -b ± sqrt(D)/2a",
+      "correctionHint": "The fraction bar 2a applies to the entire numerator: (-b ± sqrt(D)) / (2a).",
+      "targetNodeId": "rational_expressions_simplifying",
+      "triggerPattern": "±.*\\/"
+    },
+    {
+      "id": "fraction_add_numerators_denominators",
+      "title": "Adding Numerators and Denominators Directly",
+      "description": "Adding unlike fractions by summing numerators together and denominators together instead of finding a common denominator.",
+      "exampleError": "3/4 + 1/2 = 4/6",
+      "correctionHint": "Convert fractions to a common denominator before adding numerators; never add denominators.",
+      "targetNodeId": "fraction_addition_unlike",
+      "triggerPattern": "\\d+/\\d+\\s*[+-]\\s*\\d+/\\d+"
+    },
+    {
+      "id": "unlike_terms_combined",
+      "title": "Combining Unlike Terms",
+      "description": "Adding coefficients of terms with different variable powers, such as combining x^2 and x.",
+      "exampleError": "2x^2 + 3x = 5x^2",
+      "correctionHint": "Only terms with identical variable parts and exponents can be combined.",
+      "targetNodeId": "combining_like_terms",
+      "triggerPattern": "\\d+x\\^2\\s*[+-]\\s*\\d+x\\s*=\\s*\\d+x"
+    },
+    {
+      "id": "radical_linear_split",
+      "title": "Splitting a Square Root Across Addition",
+      "description": "Treating sqrt(a + b) as sqrt(a) + sqrt(b) instead of evaluating under the radical first.",
+      "exampleError": "sqrt(9 + 16) = 3 + 4 = 7",
+      "correctionHint": "Addition inside a radical must be simplified before taking the square root.",
+      "targetNodeId": "simplifying_radicals",
+      "triggerPattern": "sqrt\\([^)]*[+-][^)]*\\)"
+    },
+    {
+      "id": "zero_product_constant_misuse",
+      "title": "Applying Zero Product Property to Non-Zero Right Side",
+      "description": "Setting factors equal to a non-zero constant k when (x - a)(x - b) = k.",
+      "exampleError": "(x - 2)(x - 3) = 6 -> x - 2 = 6 or x - 3 = 6",
+      "correctionHint": "The Zero Product Property only applies when the product equals 0. Expand and move k to the left side first.",
+      "targetNodeId": "zero_product_property",
+      "triggerPattern": "\\)\\([^)]*\\)\\s*=\\s*[1-9]"
     }
   ]
 }

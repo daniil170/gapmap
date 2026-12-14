@@ -12,7 +12,7 @@ export const SuspectedNodeSchema = z.object({
 export type SuspectedNode = z.infer<typeof SuspectedNodeSchema>;
 
 /**
- * Strict schema for the structured JSON returned by Claude during step analysis.
+ * Strict schema for the structured JSON returned by Gemini during step analysis.
  */
 export const DiagnosisResultSchema = z.object({
   has_error: z.boolean(),
@@ -52,4 +52,5 @@ export interface QuoteVerificationResult {
 export interface DiagnoseApiResponse {
   diagnosis: DiagnosisResult;
   quoteVerification: QuoteVerificationResult;
+  mode: "gemini" | "fallback";
 }

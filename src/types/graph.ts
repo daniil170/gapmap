@@ -13,38 +13,39 @@ export const NodeStateSchema = z.enum([
 export type NodeState = z.infer<typeof NodeStateSchema>;
 
 /**
- * Curriculum layer of a knowledge graph node.
+ * Curriculum depth layer (1 = Foundational Arithmetic, 4 = Target Quadratic Equations).
  */
-export const GraphLayerSchema = z.enum([
-  "target_topic",
-  "algebraic_manipulation",
-  "foundational_prerequisites",
+export const GraphLayerSchema = z.union([
+  z.literal(1),
+  z.literal(2),
+  z.literal(3),
+  z.literal(4),
 ]);
 
 export type GraphLayer = z.infer<typeof GraphLayerSchema>;
 
 /**
- * A short diagnostic question (micro-probe) tied to a knowledge node.
+ * A crisp multiple-choice diagnostic micro-probe tied to a knowledge node.
  */
 export const MicroProbeSchema = z.object({
   id: z.string().min(1),
-  prompt: z.string().min(1),
-  expectedAnswer: z.string().min(1),
-  acceptableAnswers: z.array(z.string()).default([]),
-  hint: z.string().optional(),
+  question: z.string().min(1),
+  options: z.array(z.string().min(1)).length(4),
+  correctAnswer: z.string().min(1),
+  explanation: z.string().min(1),
 });
 
 export type MicroProbe = z.infer<typeof MicroProbeSchema>;
 
 /**
- * A targeted practice item for remediating a confirmed root gap.
+ * A targeted multiple-choice practice item for remediating a confirmed root gap.
  */
 export const PracticeItemSchema = z.object({
   id: z.string().min(1),
-  prompt: z.string().min(1),
-  expectedAnswer: z.string().min(1),
-  acceptableAnswers: z.array(z.string()).default([]),
-  explanation: z.string().min(1),
+  question: z.string().min(1),
+  options: z.array(z.string().min(1)).length(4),
+  correctAnswer: z.string().min(1),
+  hint: z.string().min(1),
 });
 
 export type PracticeItem = z.infer<typeof PracticeItemSchema>;
@@ -53,10 +54,9 @@ export type PracticeItem = z.infer<typeof PracticeItemSchema>;
  * Micro-remediation content for a knowledge node.
  */
 export const RemediationContentSchema = z.object({
-  summary: z.string().min(1),
-  keyRule: z.string().min(1),
+  conceptSummary: z.string().min(1),
   workedExample: z.string().min(1),
-  practiceItems: z.array(PracticeItemSchema).min(1),
+  practiceItems: z.array(PracticeItemSchema).min(3),
 });
 
 export type RemediationContent = z.infer<typeof RemediationContentSchema>;
@@ -71,9 +71,9 @@ export const KnowledgeNodeSchema = z.object({
   gradeLevel: z.string().min(1),
   description: z.string().min(1),
   prerequisites: z.array(z.string()),
-  probes: z.array(MicroProbeSchema),
+  probes: z.array(MicroProbeSchema).min(2),
   misconceptions: z.array(z.string()),
-  remediation: RemediationContentSchema.optional(),
+  remediation: RemediationContentSchema,
 });
 
 export type KnowledgeNode = z.infer<typeof KnowledgeNodeSchema>;
@@ -90,7 +90,7 @@ export const KnowledgeGraphDataSchema = z.object({
 export type KnowledgeGraphData = z.infer<typeof KnowledgeGraphDataSchema>;
 
 /**
- * A cataloged algebra misconception linked to knowledge graph nodes.
+ * A cataloged algebra misconception linked to a target knowledge graph node.
  */
 export const MisconceptionSchema = z.object({
   id: z.string().min(1),
@@ -98,7 +98,8 @@ export const MisconceptionSchema = z.object({
   description: z.string().min(1),
   exampleError: z.string().min(1),
   correctionHint: z.string().min(1),
-  relatedNodeIds: z.array(z.string()),
+  targetNodeId: z.string().min(1),
+  triggerPattern: z.string().min(1),
 });
 
 export type Misconception = z.infer<typeof MisconceptionSchema>;
@@ -122,7 +123,9 @@ export const DemoPresetSchema = z.object({
   subtitle: z.string().min(1),
   problem: z.string().min(1),
   steps: z.array(z.string().min(1)).min(1),
-  expectedRootNodeId: z.string().optional(),
+  expectedRootNodeId: z.string().min(1),
+  expectedSymptomNodeId: z.string().min(1),
+  misconceptionId: z.string().min(1),
   description: z.string().min(1),
 });
 
