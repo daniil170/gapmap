@@ -255,12 +255,21 @@ export async function analyzeStudentSteps(params: {
       };
     } catch (error) {
       lastError = error;
+      const errMsg = error instanceof Error ? error.message : String(error);
+      if (
+        errMsg.includes("402") ||
+        errMsg.includes("429") ||
+        errMsg.includes("RESOURCE_EXHAUSTED") ||
+        errMsg.includes("credits are depleted")
+      ) {
+        break;
+      }
     }
   }
 
-  throw new Error(
-    `Failed to obtain schema-valid Gemini diagnosis after ${MAX_ATTEMPTS} attempts: ${
-      lastError instanceof Error ? lastError.message : "Unknown error"
-    }`
+  console.warn(
+    "Gemini API unavailable; falling back to deterministic engine:",
+    lastError instanceof Error ? lastError.message : "Unknown error"
   );
+  return analyzeWithFallback(params.problem, params.steps);
 }
