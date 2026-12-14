@@ -4,7 +4,9 @@ import {
   ArrowLeft,
   Compass,
   Cpu,
+  GitCompare,
   Plus,
+  RotateCcw,
   Search,
   ShieldCheck,
   Target,
@@ -28,13 +30,14 @@ import {
   getKnowledgeNodeMap,
   loadDemoPresets,
   loadKnowledgeGraph,
+  loadMisconceptions,
 } from "@/lib/graph/loader";
 import {
   initializeDiagnosticSession,
   submitProbeAnswer,
 } from "@/lib/graph/traversal";
 import { DiagnoseApiResponse } from "@/types/diagnosis";
-import { NodeState } from "@/types/graph";
+import { DemoPreset, NodeState } from "@/types/graph";
 import { DiagnosticSession } from "@/types/session";
 
 export function WorkspaceClient() {
@@ -43,6 +46,7 @@ export function WorkspaceClient() {
   const initialPresetId = searchParams.get("preset");
 
   const nodes = useMemo(() => loadKnowledgeGraph(), []);
+  const misconceptions = useMemo(() => loadMisconceptions(), []);
   const nodeMap = useMemo(() => getKnowledgeNodeMap(), []);
   const presets = useMemo(() => loadDemoPresets(), []);
   const {
@@ -59,6 +63,9 @@ export function WorkspaceClient() {
 
   const [mode, setMode] = useState<"diagnose" | "check">(initialMode);
   const [focusMode, setFocusMode] = useState(false);
+  const [activePresetId, setActivePresetId] = useState<string | null>(
+    initialPreset?.id ?? null
+  );
   const [problem, setProblem] = useState(
     initialPreset?.problem ?? "Solve for x: 2x^2 - 5x - 3 = 0"
   );
@@ -75,6 +82,9 @@ export function WorkspaceClient() {
     useState<DiagnoseApiResponse | null>(null);
   const [session, setSession] = useState<DiagnosticSession | null>(null);
   const [selectedNodeId, setSelectedNodeId] = useState<string | null>(null);
+  const [checkTargetNodeId, setCheckTargetNodeId] = useState<string | null>(
+    null
+  );
   const [checkStates, setCheckStates] = useState<Record<string, NodeState>>({});
 
   const mergedNodeStates = useMemo(() => {
@@ -113,15 +123,14 @@ export function WorkspaceClient() {
   const activeProbe =
     activeNode?.probes.find((p) => p.id === session?.activeProbeId) ?? null;
 
-  const inspectedNodeId =
-    session?.rootGapNodeId ?? selectedNodeId ?? null;
+  const inspectedNodeId = selectedNodeId ?? session?.rootGapNodeId ?? null;
   const inspectedNode = inspectedNodeId
     ? (nodeMap.get(inspectedNodeId) ?? null)
     : null;
 
-  const handleAnalyze = async () => {
-    const cleanedSteps = steps.map((s) => s.trim()).filter(Boolean);
-    if (!problem.trim() || cleanedSteps.length === 0) {
+  const runAnalysis = async (targetProblem: string, targetSteps: string[]) => {
+    const cleanedSteps = targetSteps.map((s) => s.trim()).filter(Boolean);
+    if (!targetProblem.trim() || cleanedSteps.length === 0) {
       setErrorMessage("Enter a problem statement and at least one step.");
       return;
     }
@@ -134,7 +143,7 @@ export function WorkspaceClient() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          problem: problem.trim(),
+          problem: targetProblem.trim(),
           steps: cleanedSteps,
         }),
       });
@@ -150,7 +159,7 @@ export function WorkspaceClient() {
       setAnalysisResult(data);
       const nextSession = initializeDiagnosticSession({
         sessionId: `sess_${Date.now()}`,
-        problem: problem.trim(),
+        problem: targetProblem.trim(),
         steps: cleanedSteps,
         diagnosis: data.diagnosis,
         nodes,
@@ -164,6 +173,37 @@ export function WorkspaceClient() {
     } finally {
       setIsAnalyzing(false);
     }
+  };
+
+  const handleSelectPreset = (preset: DemoPreset) => {
+    setMode("diagnose");
+    setActivePresetId(preset.id);
+    setProblem(preset.problem);
+    setSteps([...preset.steps]);
+    setAnalysisResult(null);
+    setSession(null);
+    setSelectedNodeId(null);
+    setErrorMessage(null);
+  };
+
+  const handleCompareStudents = () => {
+    const nextPresetId =
+      activePresetId === "case-a-sign-error"
+        ? "case-b-fraction-root"
+        : "case-a-sign-error";
+    const target = presets.find((p) => p.id === nextPresetId);
+    if (!target) return;
+
+    handleSelectPreset(target);
+    void runAnalysis(target.problem, target.steps);
+  };
+
+  const handleResetSession = () => {
+    setAnalysisResult(null);
+    setSession(null);
+    setSelectedNodeId(null);
+    setCheckStates({});
+    setErrorMessage(null);
   };
 
   const handleProbeSubmit = (answer: string) => {
@@ -248,44 +288,64 @@ export function WorkspaceClient() {
       <main className="mx-auto max-w-7xl space-y-5 px-4 py-6 sm:px-6">
         {!focusMode ? (
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="inline-flex rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-1">
+            <div className="flex flex-wrap items-center gap-2">
+              <div className="inline-flex rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-1">
+                <button
+                  type="button"
+                  onClick={() => setMode("diagnose")}
+                  className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
+                    mode === "diagnose"
+                      ? "bg-[var(--accent-primary)] text-[var(--accent-foreground)]"
+                      : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+                  }`}
+                >
+                  <Compass className="h-3.5 w-3.5" />
+                  <span>Step-by-Step Diagnosis</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setCheckTargetNodeId(null);
+                    setMode("check");
+                  }}
+                  className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
+                    mode === "check"
+                      ? "bg-[var(--accent-primary)] text-[var(--accent-foreground)]"
+                      : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+                  }`}
+                >
+                  <Target className="h-3.5 w-3.5" />
+                  <span>Knowledge Check</span>
+                </button>
+              </div>
+
               <button
                 type="button"
-                onClick={() => setMode("diagnose")}
-                className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
-                  mode === "diagnose"
-                    ? "bg-[var(--accent-primary)] text-[var(--accent-foreground)]"
-                    : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
-                }`}
+                onClick={handleCompareStudents}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-1.5 text-xs font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--accent-primary)]"
               >
-                <Compass className="h-3.5 w-3.5" />
-                <span>Step-by-Step Diagnosis</span>
+                <GitCompare className="h-3.5 w-3.5 text-[var(--accent-primary)]" />
+                <span>
+                  {activePresetId === "case-a-sign-error"
+                    ? "Compare: Run Student B"
+                    : "Compare: Run Student A"}
+                </span>
               </button>
+
               <button
                 type="button"
-                onClick={() => setMode("check")}
-                className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
-                  mode === "check"
-                    ? "bg-[var(--accent-primary)] text-[var(--accent-foreground)]"
-                    : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
-                }`}
+                onClick={handleResetSession}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2.5 py-1.5 text-xs font-medium text-[var(--text-muted)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
               >
-                <Target className="h-3.5 w-3.5" />
-                <span>Knowledge Check</span>
+                <RotateCcw className="h-3.5 w-3.5" />
+                <span>Reset Session</span>
               </button>
             </div>
 
             <DemoPresetsBar
               presets={presets}
-              onSelectPreset={(preset) => {
-                setMode("diagnose");
-                setProblem(preset.problem);
-                setSteps([...preset.steps]);
-                setAnalysisResult(null);
-                setSession(null);
-                setSelectedNodeId(null);
-                setErrorMessage(null);
-              }}
+              activePresetId={activePresetId}
+              onSelectPreset={handleSelectPreset}
             />
           </div>
         ) : null}
@@ -294,7 +354,9 @@ export function WorkspaceClient() {
           <div className="space-y-5 lg:col-span-5">
             {mode === "check" ? (
               <KnowledgeCheckPanel
+                key={checkTargetNodeId ?? "adaptive"}
                 nodes={nodes}
+                initialNodeId={checkTargetNodeId}
                 onBatchComplete={(results, updatedStates) => {
                   recordKnowledgeCheckBatch(results);
                   setCheckStates((prev) => ({ ...prev, ...updatedStates }));
@@ -313,7 +375,10 @@ export function WorkspaceClient() {
                     id="workspace-problem"
                     type="text"
                     value={problem}
-                    onChange={(e) => setProblem(e.target.value)}
+                    onChange={(e) => {
+                      setActivePresetId(null);
+                      setProblem(e.target.value);
+                    }}
                     className="mb-4 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-3 py-2 font-mono text-sm text-[var(--text-primary)] focus:border-[var(--accent-primary)] focus:outline-none"
                   />
 
@@ -345,7 +410,7 @@ export function WorkspaceClient() {
                                 )
                               }
                               aria-label={`Remove step ${idx + 1}`}
-                              className="text-[var(--text-muted)] hover:text-rose-400"
+                              className="text-[var(--text-muted)] hover:text-[var(--status-gap-text)]"
                             >
                               <Trash2 className="h-3 w-3" />
                             </button>
@@ -353,11 +418,12 @@ export function WorkspaceClient() {
                         </div>
                         <MathInputToolbar
                           value={stepValue}
-                          onChange={(nextVal) =>
+                          onChange={(nextVal) => {
+                            setActivePresetId(null);
                             setSteps((prev) =>
                               prev.map((s, i) => (i === idx ? nextVal : s))
-                            )
-                          }
+                            );
+                          }}
                           placeholder={`Enter step ${idx + 1}...`}
                         />
                       </div>
@@ -365,14 +431,14 @@ export function WorkspaceClient() {
                   </div>
 
                   {errorMessage ? (
-                    <p className="mt-3 rounded-lg border border-rose-500/40 bg-rose-500/10 px-3 py-2 text-xs text-rose-400">
+                    <p className="mt-3 rounded-lg border border-rose-500/40 bg-rose-500/10 px-3 py-2 text-xs text-[var(--status-gap-text)]">
                       {errorMessage}
                     </p>
                   ) : null}
 
                   <button
                     type="button"
-                    onClick={handleAnalyze}
+                    onClick={() => void runAnalysis(problem, steps)}
                     disabled={isAnalyzing}
                     className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[var(--accent-primary)] px-4 py-2.5 text-xs font-semibold text-[var(--accent-foreground)] transition-colors hover:bg-[var(--accent-secondary)] disabled:opacity-60"
                   >
@@ -388,15 +454,15 @@ export function WorkspaceClient() {
                 {analysisResult ? (
                   <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4 text-xs">
                     <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-                      <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider text-[var(--accent-primary)]">
-                        <Cpu className="h-3.5 w-3.5" />
+                      <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-[var(--accent-primary)]">
+                        <Cpu className="h-3 w-3" />
                         <span>
                           {analysisResult.mode === "gemini"
-                            ? "Gemini 2.5 Flash"
-                            : "Deterministic Fallback"}
+                            ? "Gemini 2.5 Flash (Live)"
+                            : "Deterministic Engine (Demo Mode)"}
                         </span>
                       </span>
-                      <span className="inline-flex items-center gap-1 font-mono text-[10px] text-emerald-400">
+                      <span className="inline-flex items-center gap-1 font-mono text-[10px] text-[var(--status-mastered-text)]">
                         <ShieldCheck className="h-3.5 w-3.5" />
                         <span>
                           {analysisResult.quoteVerification.verified
@@ -443,11 +509,20 @@ export function WorkspaceClient() {
           <div className="lg:col-span-7">
             <UnderstandingMap
               nodes={nodes}
+              misconceptions={misconceptions}
               nodeStates={mergedNodeStates}
               symptomToRootPath={session?.symptomToRootPath ?? []}
               rootGapNodeId={session?.rootGapNodeId ?? null}
               selectedNodeId={selectedNodeId}
               onSelectNode={(nodeId) => setSelectedNodeId(nodeId)}
+              onRunQuickProbe={(nodeId) => {
+                setCheckTargetNodeId(nodeId);
+                setMode("check");
+              }}
+              onOpenRemediation={(nodeId) => {
+                setMode("diagnose");
+                setSelectedNodeId(nodeId);
+              }}
             />
           </div>
         </div>

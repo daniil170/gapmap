@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { CheckCircle2, Play, RotateCcw, Target, XCircle } from "lucide-react";
 import { useMemo, useState } from "react";
+import { MathText } from "./MathExpression";
 import { evaluateProbeResponse } from "@/lib/graph/traversal";
 import { KnowledgeNode, MicroProbe, NodeState } from "@/types/graph";
 
@@ -22,6 +23,7 @@ interface CheckResult {
 
 interface KnowledgeCheckPanelProps {
   nodes: KnowledgeNode[];
+  initialNodeId?: string | null;
   onBatchComplete: (
     results: Array<{ nodeId: string; isCorrect: boolean }>,
     updatedStates: Record<string, NodeState>
@@ -38,6 +40,7 @@ const ADAPTIVE_NODE_IDS = [
 
 export function KnowledgeCheckPanel({
   nodes,
+  initialNodeId = null,
   onBatchComplete,
 }: KnowledgeCheckPanelProps) {
   const availableQuestions = useMemo<CheckQuestion[]>(() => {
@@ -50,8 +53,10 @@ export function KnowledgeCheckPanel({
     return items;
   }, [nodes]);
 
-  const [selectedNodeId, setSelectedNodeId] = useState<string>("adaptive");
-  const [started, setStarted] = useState(false);
+  const [selectedNodeId, setSelectedNodeId] = useState<string>(
+    initialNodeId ?? "adaptive"
+  );
+  const [started, setStarted] = useState(Boolean(initialNodeId));
   const [currentIndex, setCurrentIndex] = useState(0);
   const [results, setResults] = useState<CheckResult[]>([]);
 
@@ -183,7 +188,7 @@ export function KnowledgeCheckPanel({
           </div>
 
           <div className="rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-3.5 text-sm font-medium text-[var(--text-primary)]">
-            {currentQuestion.probe.question}
+            <MathText text={currentQuestion.probe.question} />
           </div>
 
           <div className="grid gap-2 sm:grid-cols-2">
@@ -194,7 +199,7 @@ export function KnowledgeCheckPanel({
                 onClick={() => handleSelectOption(opt)}
                 className="rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface-elevated)] px-3 py-2 text-left font-mono text-xs font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--accent-primary)] hover:bg-[var(--accent-soft)]"
               >
-                {opt}
+                <MathText text={opt} />
               </button>
             ))}
           </div>
@@ -216,9 +221,9 @@ export function KnowledgeCheckPanel({
                   </p>
                 </div>
                 {r.isCorrect ? (
-                  <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-400" />
+                  <CheckCircle2 className="h-4 w-4 shrink-0 text-[var(--status-mastered-text)]" />
                 ) : (
-                  <XCircle className="h-4 w-4 shrink-0 text-rose-400" />
+                  <XCircle className="h-4 w-4 shrink-0 text-[var(--status-gap-text)]" />
                 )}
               </div>
             ))}
