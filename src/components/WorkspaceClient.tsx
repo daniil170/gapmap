@@ -458,7 +458,7 @@ export function WorkspaceClient() {
                         <Cpu className="h-3 w-3" />
                         <span>
                           {analysisResult.mode === "gemini"
-                            ? "Gemini 2.5 Flash (Live)"
+                            ? "Gemini 3.5 Flash-Lite (Live)"
                             : "Deterministic Engine (Demo Mode)"}
                         </span>
                       </span>
