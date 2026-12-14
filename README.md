@@ -1,36 +1,125 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Gap Map: Root-Cause Knowledge Diagnostics
+
+> **ConstructEd 2026 Hackathon** — Track: *Understand and Diagnose*
+
+**Gap Map** shows students not just *where* a math solution went wrong, but *why*. Instead of grading only the final answer, Gap Map analyzes a student's step-by-step reasoning, traces the error down a curated Grade 6–9 algebra prerequisite knowledge graph using targeted micro-probes, isolates the deepest unmastered foundational concept, and delivers targeted micro-remediation.
+
+---
+
+## The Problem
+
+In cumulative subjects like mathematics, a mistake on today's quadratic equation is often a downstream symptom of an unaddressed gap left open one or two years earlier—such as signed-number arithmetic, fraction operations, or expanding brackets.
+
+- **Final-answer grading gives zero diagnostic insight:** A red "Incorrect" label does not tell the student or teacher which conceptual rule broke down.
+- **Same wrong answer, different root causes:** Two students can reach the exact same wrong answer on $2x^2 - 5x - 3 = 0$—one because of `(-3)^2 = -9` (signed-number operations) and another because of fraction addition—and need completely different remediation.
+
+---
+
+## Hybrid Architecture (AI Semantic Parsing + Deterministic Graph Control)
+
+A core architectural principle of Gap Map is **separating semantic reasoning from graph control**:
+
+1. **Step-by-Step Entry & Math Normalization:** Students enter intermediate steps via a guided math toolbar ($x^2$, $\sqrt{\phantom{x}}$, fractions, $\pm$) with a live KaTeX preview to prevent keyboard syntax typos from being misclassified as conceptual errors.
+2. **Structured Step Analysis (Claude API):** Claude (`claude-sonnet-4-5`) receives the problem statement, student steps, and the fixed catalog of allowed node IDs and misconception IDs. It returns schema-validated JSON (`first_error_step`, `misconception_id`, `suspected_nodes` with confidence scores, and a verbatim `evidence_quote` verified against the student's input).
+3. **Deterministic Graph Traversal:** Pure TypeScript code manages node states (`unknown`, `mastered`, `suspected`, `gap`), probes the highest-confidence suspect with 1–2 brief micro-probes, descends along `prerequisites` on incorrect answers, uses a visited-state cache to handle diamond-shaped prerequisite DAGs without redundant probing, and stops when a `gap` node's prerequisites are all `mastered` (root cause) or when the 4–5 probe session cap is reached.
+4. **Interactive Understanding Map:** A React Flow canvas visualizes mastered nodes (green), confirmed gaps (red), suspected nodes (amber), and the illuminated path from *Symptom → Root Cause*.
+5. **Micro-Remediation Loop:** For the confirmed root gap, the student receives a concise conceptual explanation and 2–3 targeted practice items. Solving them transitions the root node from red to green.
+
+---
+
+## Tech Stack
+
+- **Framework:** Next.js (App Router) + React + TypeScript (`strict: true`)
+- **Styling:** Tailwind CSS
+- **Knowledge Graph Visualization:** `@xyflow/react` (React Flow)
+- **Math Rendering:** `katex` & `react-katex`
+- **AI & Validation:** `@anthropic-ai/sdk` + `zod`
+- **Icons:** `lucide-react`
+- **Persistence:** `localStorage` for zero-friction learner state (no account required)
+
+---
+
+## Project Structure
+
+```text
+src/
+├── app/
+│   ├── api/diagnose/route.ts   # Server-side Claude diagnostic endpoint
+│   ├── layout.tsx
+│   └── page.tsx
+├── components/                 # Modular UI components
+│   ├── DemoPresetsBar.tsx
+│   ├── MathInputToolbar.tsx
+│   ├── ProbePanel.tsx
+│   ├── RemediationCard.tsx
+│   └── UnderstandingMap.tsx
+├── data/                       # Static curated JSON datasets
+│   ├── demo-presets.json
+│   ├── knowledge-graph.json
+│   └── misconceptions.json
+├── lib/
+│   ├── diagnose/               # Claude integration, prompts, Zod retry, quote verifier
+│   ├── graph/                  # Pure deterministic graph loader, validator, traversal
+│   ├── math/                   # Expression normalization & KaTeX helpers
+│   └── remediate/              # Targeted micro-explanations & practice selection
+└── types/                      # Strict TypeScript interfaces & Zod schemas
+    ├── diagnosis.ts
+    ├── graph.ts
+    └── session.ts
+```
+
+---
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- Node.js 20+
+- npm 10+
+- An Anthropic API key (`ANTHROPIC_API_KEY`)
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Setup
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. Clone the repository and install dependencies:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+   ```bash
+   git clone <repo-url>
+   cd gapmap
+   npm install
+   ```
 
-## Learn More
+2. Configure environment variables:
 
-To learn more about Next.js, take a look at the following resources:
+   ```bash
+   cp .env.example .env.local
+   ```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+   Add your `ANTHROPIC_API_KEY` to `.env.local`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+3. Run the development server:
 
-## Deploy on Vercel
+   ```bash
+   npm run dev
+   ```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+   Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Scripts
+
+- `npm run dev` — Start Next.js development server
+- `npm run build` — Production build & TypeScript check
+- `npm run lint` — Run ESLint
+
+---
+
+## Git Workflow
+
+- `main`: Clean release branch
+- `dev`: Active integration branch
+- `feat/*`: Feature branches (e.g., `feat/knowledge-graph`, `feat/diagnostic-engine`, `feat/ui-map`) merged into `dev`
+
+---
+
+## AI Disclosure
+
+Gap Map uses the Anthropic Claude API (`claude-sonnet-4-5`) inside the product for structured step-level error analysis and micro-remediation generation, constrained to a curated knowledge graph and misconception catalog. AI coding assistants were also used during development to scaffold Next.js boilerplate and UI components.
