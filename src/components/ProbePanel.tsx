@@ -21,31 +21,33 @@ export function ProbePanel({
   onSubmitAnswer,
 }: ProbePanelProps) {
   return (
-    <div className="rounded-xl border border-slate-200 bg-white p-4">
+    <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4">
       <div className="mb-2 flex items-center justify-between">
-        <h2 className="text-sm font-semibold text-slate-900">
+        <h2 className="text-sm font-semibold text-[var(--text-primary)]">
           Diagnostic Micro-Probes
         </h2>
-        <span className="text-xs text-slate-500">
+        <span className="font-mono text-xs text-[var(--text-muted)]">
           {probesAsked} / {maxProbes} probes
         </span>
       </div>
       {activeProbe ? (
         <div className="space-y-2">
-          <p className="text-xs font-medium text-slate-600">
+          <p className="text-xs font-medium text-[var(--text-muted)]">
             Testing: {activeNodeTitle}
           </p>
-          <p className="text-sm text-slate-900">{activeProbe.prompt}</p>
+          <p className="text-sm text-[var(--text-primary)]">
+            {activeProbe.prompt}
+          </p>
           <button
             type="button"
             onClick={() => onSubmitAnswer("")}
-            className="rounded-md bg-slate-900 px-3 py-1.5 text-xs font-medium text-white"
+            className="rounded-md bg-[var(--accent-primary)] px-3 py-1.5 text-xs font-semibold text-[var(--accent-foreground)]"
           >
             Submit Probe
           </button>
         </div>
       ) : (
-        <p className="text-xs text-slate-500">
+        <p className="text-xs text-[var(--text-muted)]">
           No active probe. History entries: {probeHistory.length}.
         </p>
       )}
