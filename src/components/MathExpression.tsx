@@ -10,11 +10,29 @@ interface MathExpressionProps {
   className?: string;
 }
 
+/**
+ * Returns true if the input is plain English prose (e.g. "No real solutions")
+ * rather than a mathematical expression, preventing KaTeX from squishing words
+ * into italic math variables without spaces.
+ */
+export function isPlainEnglishProse(text: string): boolean {
+  const trimmed = text.trim();
+  if (!trimmed) return false;
+  const hasMathOperators = /[=^/+*\\±√<>]/.test(trimmed);
+  if (hasMathOperators) return false;
+  const hasDigits = /\d/.test(trimmed);
+  const words = trimmed.replace(/\bsqrt\b/gi, "").match(/[a-zA-Z]{3,}/g);
+  return Boolean(words && words.length >= 1 && trimmed.includes(" ") && !hasDigits);
+}
+
 export function MathExpression({
   expression,
   className = "",
 }: MathExpressionProps) {
+  const isProse = useMemo(() => isPlainEnglishProse(expression), [expression]);
+
   const html = useMemo(() => {
+    if (isProse) return "";
     const stripped = expression.replace(/^\$\$?|\$\$?$/g, "").trim();
     const latex = toKatexDisplayString(stripped);
     if (!latex) return "";
@@ -26,9 +44,9 @@ export function MathExpression({
     } catch {
       return "";
     }
-  }, [expression]);
+  }, [expression, isProse]);
 
-  if (!html) {
+  if (isProse || !html) {
     return <span className={className}>{expression}</span>;
   }
 
@@ -42,7 +60,7 @@ export function MathExpression({
 
 /**
  * Renders prose that may contain `$...$` inline math or trailing math after `:`
- * cleanly without exposing raw `$` delimiters.
+ * cleanly without exposing raw `$` delimiters or squishing plain English words.
  */
 export function MathText({
   text,
