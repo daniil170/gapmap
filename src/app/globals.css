@@ -75,3 +75,8 @@ body {
   );
   background-size: 24px 24px;
 }
+
+.react-flow {
+  --xy-background-color: var(--bg-canvas);
+  background-color: var(--bg-canvas) !important;
+}
