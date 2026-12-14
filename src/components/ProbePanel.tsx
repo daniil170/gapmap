@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { CheckCircle2, HelpCircle, XCircle } from "lucide-react";
+import { MathText } from "./MathExpression";
 import { MicroProbe } from "@/types/graph";
 import { ProbeAnswerRecord } from "@/types/session";
 
@@ -44,14 +45,14 @@ export function ProbePanel({
           className="space-y-3"
         >
           <div className="flex items-center justify-between">
-            <span className="font-mono text-[11px] uppercase tracking-wider text-amber-400">
+            <span className="font-mono text-[11px] uppercase tracking-wider text-[var(--status-suspected-text)]">
               Probing Node: {activeNodeTitle}
             </span>
           </div>
 
-          <p className="rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-3 text-sm font-medium text-[var(--text-primary)]">
-            {activeProbe.question}
-          </p>
+          <div className="rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-3 text-sm font-medium text-[var(--text-primary)]">
+            <MathText text={activeProbe.question} />
+          </div>
 
           <div className="grid gap-2 sm:grid-cols-2">
             {activeProbe.options.map((option) => (
@@ -61,7 +62,7 @@ export function ProbePanel({
                 onClick={() => onSubmitAnswer(option)}
                 className="rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface-elevated)] px-3 py-2 text-left font-mono text-xs font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--accent-primary)] hover:bg-[var(--accent-soft)]"
               >
-                {option}
+                <MathText text={option} />
               </button>
             ))}
           </div>
@@ -92,9 +93,9 @@ export function ProbePanel({
                   {entry.studentAnswer}
                 </span>
                 {entry.isCorrect ? (
-                  <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" />
+                  <CheckCircle2 className="h-3.5 w-3.5 text-[var(--status-mastered-text)]" />
                 ) : (
-                  <XCircle className="h-3.5 w-3.5 text-rose-400" />
+                  <XCircle className="h-3.5 w-3.5 text-[var(--status-gap-text)]" />
                 )}
               </span>
             </div>

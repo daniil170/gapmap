@@ -36,6 +36,7 @@ A core architectural principle of Gap Map is **separating semantic reasoning fro
 - **AI & Validation:** `@google/genai` (`gemini-2.5-flash`) + `zod`
 - **Icons:** `lucide-react`
 - **Persistence:** `localStorage` for zero-friction learner state (no account required)
+- **41-Node Grade 6–9 Algebra DAG:** Manually curated prerequisite graph across 4 layers (Quadratic Equations → Algebraic Manipulation → Expressions/Radicals → Foundational Arithmetic), paired with 14 cataloged misconceptions, 2 micro-probes per node, and 3-item remediation drills.
 
 ---
 
@@ -109,6 +110,13 @@ src/
 - `npm run dev` — Start Next.js development server
 - `npm run build` — Production build & TypeScript check
 - `npm run lint` — Run ESLint
+- `node scripts/validate-graph.mjs` — Validate 41-node DAG acyclicity, misconceptions, and demo presets
+
+### Deploying to Vercel
+
+1. Push the `main` branch to GitHub and import the repository in Vercel.
+2. Add `GEMINI_API_KEY` in **Project Settings → Environment Variables** for live Gemini 2.5 Flash step analysis (if omitted, Gap Map automatically runs in **Deterministic Engine Demo Mode** so all 3 judge presets and custom pattern checks remain interactive).
+3. Deploy with the default Next.js build preset (`npm run build`).
 
 ---
 

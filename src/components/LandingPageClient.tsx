@@ -236,14 +236,14 @@ export function LandingPageClient() {
                 <div className="space-y-2 pt-1">
                   <div className="flex items-center justify-between rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-2.5">
                     <div>
-                      <span className="font-mono text-[10px] uppercase tracking-wider text-emerald-400">
+                      <span className="font-mono text-[10px] uppercase tracking-wider text-[var(--status-mastered-text)]">
                         Surface Symptom • Mastered
                       </span>
                       <p className="text-sm font-medium text-[var(--text-primary)]">
                         {activePreview.symptom}
                       </p>
                     </div>
-                    <CheckCircle2 className="h-4 w-4 text-emerald-400" />
+                    <CheckCircle2 className="h-4 w-4 text-[var(--status-mastered-text)]" />
                   </div>
 
                   <div className="flex justify-center">
@@ -252,14 +252,14 @@ export function LandingPageClient() {
 
                   <div className="flex items-center justify-between rounded-lg border border-amber-500/30 bg-amber-500/10 px-3.5 py-2.5">
                     <div>
-                      <span className="font-mono text-[10px] uppercase tracking-wider text-amber-400">
+                      <span className="font-mono text-[10px] uppercase tracking-wider text-[var(--status-suspected-text)]">
                         Intermediate Layer • Probed
                       </span>
                       <p className="text-sm font-medium text-[var(--text-primary)]">
                         {activePreview.intermediate}
                       </p>
                     </div>
-                    <Layers className="h-4 w-4 text-amber-400" />
+                    <Layers className="h-4 w-4 text-[var(--status-suspected-text)]" />
                   </div>
 
                   <div className="flex justify-center">
@@ -274,14 +274,14 @@ export function LandingPageClient() {
                     className="flex items-center justify-between rounded-lg border border-rose-500/50 bg-rose-500/15 px-3.5 py-3"
                   >
                     <div>
-                      <span className="font-mono text-[10px] uppercase tracking-wider text-rose-400">
+                      <span className="font-mono text-[10px] uppercase tracking-wider text-[var(--status-gap-text)]">
                         Confirmed Root Gap
                       </span>
                       <p className="text-sm font-semibold text-[var(--text-primary)]">
                         {activePreview.root}
                       </p>
                     </div>
-                    <span className="rounded-md bg-rose-500/20 px-2 py-0.5 font-mono text-[11px] font-medium text-rose-300">
+                    <span className="rounded-md bg-rose-500/20 px-2 py-0.5 font-mono text-[11px] font-medium text-[var(--status-gap-text)]">
                       Remediate
                     </span>
                   </motion.div>

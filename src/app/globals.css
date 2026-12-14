@@ -18,6 +18,9 @@
   --status-suspected: #f59e0b;
   --status-gap: #ef4444;
   --status-unknown: #64748b;
+  --status-mastered-text: #34d399;
+  --status-suspected-text: #fbbf24;
+  --status-gap-text: #f87171;
 }
 
 [data-theme="archival"] {
@@ -37,6 +40,9 @@
   --status-suspected: #f59e0b;
   --status-gap: #ef4444;
   --status-unknown: #64748b;
+  --status-mastered-text: #047857;
+  --status-suspected-text: #b45309;
+  --status-gap-text: #b91c1c;
 }
 
 @theme inline {
