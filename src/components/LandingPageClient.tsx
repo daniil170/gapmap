@@ -86,7 +86,7 @@ const ARCHITECTURE_PILLARS = [
   {
     icon: Cpu,
     title: "Gemini Semantic Parser",
-    tag: "gemini-2.5-flash",
+    tag: "gemini-3.5-flash-lite",
     description:
       "Analyzes student reasoning against fixed node and misconception catalogs via Structured Outputs. Enforces strict Zod validation with automatic retry.",
   },

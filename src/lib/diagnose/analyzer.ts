@@ -18,7 +18,7 @@ import {
 } from "./prompts";
 import { verifyEvidenceQuote } from "./quote-verifier";
 
-const GEMINI_MODEL = "gemini-2.5-flash";
+const GEMINI_MODEL = "gemini-3.5-flash-lite";
 const MAX_ATTEMPTS = 3;
 
 const GEMINI_RESPONSE_SCHEMA = {
@@ -190,7 +190,7 @@ export function analyzeWithFallback(
 }
 
 /**
- * Calls Google Gemini (`gemini-2.5-flash`) with Structured Outputs to perform
+ * Calls Google Gemini (`gemini-3.5-flash-lite`) with Structured Outputs to perform
  * semantic step analysis, falling back deterministically if GEMINI_API_KEY
  * is not configured.
  */
@@ -258,7 +258,9 @@ export async function analyzeStudentSteps(params: {
       const errMsg = error instanceof Error ? error.message : String(error);
       if (
         errMsg.includes("402") ||
+        errMsg.includes("404") ||
         errMsg.includes("429") ||
+        errMsg.includes("NOT_FOUND") ||
         errMsg.includes("RESOURCE_EXHAUSTED") ||
         errMsg.includes("credits are depleted")
       ) {
