@@ -7,8 +7,7 @@ import {
 } from "@/types/graph";
 
 /**
- * Retrieves curated micro-remediation content for a confirmed root gap node,
- * or synthesizes a concise fallback if none is authored yet.
+ * Retrieves curated micro-remediation content for a confirmed root gap node.
  */
 export function getRemediationForNode(nodeId: string): {
   node: KnowledgeNode | null;
@@ -23,7 +22,7 @@ export function getRemediationForNode(nodeId: string): {
 
   return {
     node,
-    remediation: node.remediation ?? null,
+    remediation: node.remediation,
   };
 }
 
@@ -36,9 +35,5 @@ export function evaluatePracticeItem(
 ): boolean {
   const normalizedStudent = normalizeAnswerForComparison(studentAnswer);
   if (!normalizedStudent) return false;
-
-  const candidates = [item.expectedAnswer, ...item.acceptableAnswers];
-  return candidates.some(
-    (candidate) => normalizeAnswerForComparison(candidate) === normalizedStudent
-  );
+  return normalizeAnswerForComparison(item.correctAnswer) === normalizedStudent;
 }

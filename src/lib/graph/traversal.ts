@@ -6,7 +6,7 @@ import { DiagnosticSession, ProbeAnswerRecord } from "@/types/session";
 export const DEFAULT_MAX_PROBES = 5;
 
 /**
- * Deterministic check for whether a student's probe answer matches expected solutions.
+ * Deterministic check for whether a student's probe answer matches the expected choice.
  */
 export function evaluateProbeResponse(
   probe: MicroProbe,
@@ -14,10 +14,8 @@ export function evaluateProbeResponse(
 ): boolean {
   const normalizedStudent = normalizeAnswerForComparison(studentAnswer);
   if (!normalizedStudent) return false;
-
-  const candidates = [probe.expectedAnswer, ...probe.acceptableAnswers];
-  return candidates.some(
-    (candidate) => normalizeAnswerForComparison(candidate) === normalizedStudent
+  return (
+    normalizeAnswerForComparison(probe.correctAnswer) === normalizedStudent
   );
 }
 
@@ -200,7 +198,7 @@ export function submitProbeAnswer(params: {
     {
       probeId: activeProbe.id,
       nodeId: activeNode.id,
-      prompt: activeProbe.prompt,
+      prompt: activeProbe.question,
       studentAnswer,
       isCorrect,
       timestamp: Date.now(),
@@ -210,7 +208,6 @@ export function submitProbeAnswer(params: {
   const probesAsked = session.probesAsked + 1;
   const nextQueue = [...session.suspectedQueue];
 
-  // On incorrect answer, enqueue unvisited prerequisites to descend downward.
   if (!isCorrect) {
     for (const prereqId of activeNode.prerequisites) {
       if (
@@ -229,7 +226,6 @@ export function submitProbeAnswer(params: {
   const symptomIds =
     session.diagnosis?.suspected_nodes.map((s) => s.node_id) ?? [];
 
-  // Check if any confirmed gap now satisfies the root-gap stopping criterion.
   const confirmedRootId = Object.keys(nextStates).find((id) =>
     isConfirmedRootGap(id, nextStates, nodeMap)
   );
@@ -255,7 +251,6 @@ export function submitProbeAnswer(params: {
     };
   }
 
-  // Pick next unvisited node that has at least one probe.
   let nextNodeId: string | null = null;
   let nextProbeId: string | null = null;
 
@@ -290,7 +285,6 @@ export function submitProbeAnswer(params: {
     };
   }
 
-  // Fallback if probe cap reached or queue exhausted: pick deepest confirmed gap.
   const gapIds = Object.entries(nextStates)
     .filter(([, state]) => state === "gap")
     .map(([id]) => id);
